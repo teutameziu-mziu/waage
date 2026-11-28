@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waage – Wanderung</title>
+<style>
+:root{--bg:#f6f7f9;--fg:#1b1d21;--card:#fff;--line:#d5d9e0;--navy:#1f3a5f;--blk:#5b9bd5;--blks:#1f4e79;--ball:#e3a283;--balls:#8a4f36;--ok:#1a7f3c;--bad:#b3261e;--op:#c0392b;--soft:#eef2f7}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f10;--fg:#eceef2;--card:#1a1b1e;--line:#33353b;--navy:#9db8de;--ok:#58d17c;--bad:#ff8a80;--op:#ff8a80;--soft:#232a36}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Grundschrift","Comic Sans MS","Comic Neue",system-ui,sans-serif;font-size:18px;padding:10px max(12px,env(safe-area-inset-left))}
+main{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+button,input{font:inherit}
+button{border:2px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:8px 16px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #2563c9;outline-offset:2px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tab{width:52px;height:52px;font-size:1.4rem;font-weight:700;padding:0;border-radius:50%}
+.tab[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (prefers-color-scheme:dark){.tab[aria-selected=true]{color:#0f0f10}}
+.ti{font-size:1.25rem;font-weight:700;color:var(--navy)}.tg{opacity:.75}
+.hint{background:var(--soft);border-radius:10px;padding:8px 12px}
+#eq{font-size:clamp(1.8rem,6vw,2.8rem);font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+svg{width:100%;height:auto;display:block;max-height:46vh}
+#beam,.pan{transition:transform 1s cubic-bezier(.3,1.4,.5,1)}
+#beam{transform-box:view-box;transform-origin:500px 200px}
+@media (prefers-reduced-motion:reduce){#beam,.pan{transition:none}}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:760px){.cols{grid-template-columns:1fr}}
+h2{font-size:1.15rem;margin:0 0 8px;color:var(--navy)}
+.ops{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.op{width:56px;font-size:1.5rem;font-weight:700}
+.op[aria-pressed=true],.tg2[aria-pressed=true]{background:var(--op);color:#fff;border-color:var(--op)}
+input[type=number]{width:4.2em;font-size:1.3rem;text-align:center;padding:6px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.go{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+@media (prefers-color-scheme:dark){.go{color:#0f0f10}}
+#steps{margin-top:8px;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.st{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.st b{color:var(--op)}.rd{color:var(--op);font-weight:700}.st.z{border-bottom-style:solid}
+#msg,#cmsg{min-height:1.4em;font-weight:700;margin-top:6px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+a{color:var(--navy)}
+
+.grp{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.grp+.grp{margin-top:8px}
+.gl{font-weight:700;color:var(--navy);min-width:8.5em}
+.pill{border-radius:999px;font-weight:700;padding:10px 18px}
+.pill[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (prefers-color-scheme:dark){.pill[aria-selected=true]{color:#0f0f10}}
+.big{font-size:1.4rem}
+#cmsg{font-size:1.35rem;min-height:2.6em}
+.lt{font-size:1.3rem;font-weight:700}
+details summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1.1rem}
+.vb{width:48px;height:48px;border-radius:50%;padding:0;font-weight:700}
+.vb[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (prefers-color-scheme:dark){.vb[aria-pressed=true]{color:#0f0f10}}
+.steps3{margin:6px 0 0;padding-left:1.3em}.steps3 li{margin:2px 0}
+.stage{display:grid;grid-template-columns:1fr;gap:10px}
+#right{display:flex;flex-direction:column;gap:10px;min-width:0}
+@media (min-width:900px){#hd{display:flex;gap:16px;align-items:center;flex-wrap:wrap}#hd ol{margin:0!important;padding:4px 10px 4px 24px!important;flex:1}.tab{width:40px;height:40px;font-size:1.1rem}.pill{padding:5px 12px;font-size:.95rem}.gl{min-width:0}#cmsg{font-size:1.15rem;min-height:1.6em}#nav details{display:inline-block;margin:0 0 0 14px}.card h2{margin:0 0 4px}.stage{gap:8px}#left{display:flex;flex-direction:column;gap:8px}.stage{grid-template-columns:1.25fr 1fr;align-items:start}svg{max-height:31vh}#hd ol{font-size:.92rem}#hd{padding:4px 12px}#nav{display:flex;flex-wrap:wrap;align-items:center;padding:6px 12px}#nav .grp+details,#nav details{margin:0 0 0 12px}.vq{font-size:1rem;gap:6px}.vq input[type=text]{width:8em;font-size:1rem;padding:4px}#merke h2{display:none}#mmsg,#vmsg{min-height:1.2em;font-size:1.05rem}#eq{font-size:clamp(1.5rem,4vh,2.2rem)}.gl{font-size:.95rem}body{font-size:17px}main{gap:8px}.card{padding:8px 12px}#eq{font-size:clamp(1.6rem,4.5vh,2.4rem)}.steps3{display:flex;gap:18px;flex-wrap:wrap;list-style-position:inside;padding-left:8px!important}}
+.hid{opacity:.3}.opt3{display:none}.opt3.on{display:contents}.heftrow{background:var(--soft);border-radius:10px;padding:6px 10px}.heftrow .gl{font-size:1rem}
+.navb{margin-left:auto;display:flex;gap:6px;order:3}#nxt{font-size:1.1rem;padding:8px 20px}
+.eqf{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;font-size:1.1rem;font-weight:700;white-space:nowrap}
+.eqf input{width:2.7em!important;font-size:1.05rem!important;padding:3px!important;border-radius:8px!important}
+.eqf+.row,.eqb{margin-top:6px}
+.vq{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.vq input[type=text]{width:9em;font-size:1.2rem;text-align:center;padding:6px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+#nav details{margin-top:8px}
+#fsb{position:fixed;right:10px;bottom:10px;z-index:50;padding:8px 14px;font-size:1rem;border-radius:10px;opacity:.9;box-shadow:0 2px 8px rgba(0,0,0,.2)}body.fs #nav{display:none}body.fs main{max-width:none}@media (min-width:900px){body.fs .stage{grid-template-columns:1.6fr 1fr}}body.fs #hd,body.fs .stage{zoom:1.15}
+</style></head><body><main>
+<div class="card" id="nav">
+ <div class="grp"><span class="gl">Vorwissen</span><span class="grp" id="tv"></span><span class="gl" style="min-width:0;margin-left:14px">Wanderung</span><span class="grp" id="tp"></span></div>
+ <div class="grp heftrow"><span class="gl" style="min-width:0">✔ Heft prüfen: Aufgabe 1 und Noch mehr Rucksäcke</span><span class="gl" style="min-width:0;margin-left:10px">Heft **</span><span class="grp" id="tu"></span><span class="gl" style="min-width:0;margin-left:10px">Heft *</span><span class="grp" id="ts"></span></div>
+</div>
+<div class="card" id="hd"><div><span class="ti" id="ti"></span> <span class="tg" id="tg"></span></div><span class="navb"><button id="prv" aria-label="Vorherige Aufgabe">← Zurück</button> <button class="go" id="nxt">Weiter →</button></span>
+ <ol class="steps3 hint" id="hint" style="margin-top:6px;padding:8px 12px 8px 2em"></ol></div>
+<div class="stage">
+<div id="left"><div class="card"><div id="eq"></div>
+<svg viewBox="0 -10 1000 470" role="img" aria-label="Waage" id="sv">
+ <g id="beam"><rect x="190" y="194" width="620" height="12" rx="6" fill="var(--navy)"/></g>
+ <polygon points="500,215 440,430 560,430" fill="var(--navy)" opacity=".85"/>
+ <rect x="350" y="430" width="300" height="24" rx="8" fill="var(--navy)"/>
+ <circle cx="500" cy="200" r="22" fill="#e0a33a" stroke="var(--navy)" stroke-width="5"/>
+ <g id="pl" class="pan"></g><g id="pr" class="pan"></g>
+</svg></div>
+<div class="card" id="merke" style="display:none"><h2>Merksatz</h2>
+ <div class="vq">Eine Gleichung ist im <input type="text" id="m1" aria-label="Lücke 1" autocomplete="off">. Was ich links mache, mache ich auch <input type="text" id="m2" aria-label="Lücke 2" autocomplete="off">. <button class="go" id="mck">Prüfen</button></div>
+ <div id="mmsg" style="font-weight:700;font-size:1.2rem;min-height:1.4em" aria-live="polite"></div>
+ <div id="mfull" style="display:none;margin-top:6px">1. <b>Zuerst vereinfachen</b>, dann <b>umformen</b>: Auf beiden Seiten das Gleiche rechnen, bis x allein steht.<br>2. Am Ende steht da <b>x = Ergebnis</b>.<br>3. <b>Probe:</b> x einsetzen. Links und rechts muss das Gleiche herauskommen.</div></div>
+</div>
+<div id="right">
+<div class="card" id="veq" style="display:none"><h2>Trage die Gleichung ein. Die Waage zeigt, ob sie stimmt.</h2>
+ <div class="eqf"><input type="number" id="va" min="0" max="99" aria-label="Zahl vor der Variablen links"> <span class="vl">x</span> + <input type="number" id="vb" min="0" max="99" aria-label="Zahl links"><span class="opt3"> + <input type="number" id="ve" min="0" max="99" aria-label="zweite Zahl vor der Variablen links"> <span class="vl">x</span> + <input type="number" id="vf" min="0" max="99" aria-label="zweite Zahl links"></span> = <input type="number" id="vc" min="0" max="99" aria-label="Zahl vor der Variablen rechts"> <span class="vl">x</span> + <input type="number" id="vd" min="0" max="99" aria-label="Zahl rechts"></div><div class="eqb"><button class="go" id="vck">Gleichung prüfen</button></div>
+ <div id="vmsg" style="font-weight:700;font-size:1.2rem;min-height:1.4em" aria-live="polite"></div></div>
+<div class="card" id="own" style="display:none"><h2>Gleichung aus dem Heft eingeben</h2>
+ <div class="row" style="margin-bottom:8px">Buchstabe: <button class="vb" data-v="x" aria-pressed="true">x</button><button class="vb" data-v="y" aria-pressed="false">y</button><button class="vb" data-v="z" aria-pressed="false">z</button></div>
+ <div class="eqf"><input type="number" id="oa" min="0" max="99" value="1" aria-label="Zahl vor dem Buchstaben links"> <span class="vl">x</span> + <input type="number" id="ob" min="0" max="99" value="3" aria-label="Zahl links"> = <input type="number" id="oc" min="0" max="99" value="0" aria-label="Zahl vor dem Buchstaben rechts"> <span class="vl">x</span> + <input type="number" id="od" min="0" max="99" value="7" aria-label="Zahl rechts"></div><div class="eqb"><button class="go" id="ob2">Waage bauen</button></div>
+ <div style="opacity:.8;margin-top:6px">Steht kein Buchstabe, schreibe 0. Steht „x“ allein, schreibe 1.</div></div>
+<div class="card"><h2 id="h2c">Prüfe dein Ergebnis</h2>
+  <div class="row big" id="one"><span class="vl">x</span> = <input type="number" id="g" step="any" aria-label="Dein Ergebnis"><span class="kg"> kg</span><button class="go" id="ck">Prüfen</button><button id="clr">Neu eintragen</button></div>
+  <div class="row big" id="tot" style="display:none">Frau Meziu: x = <input type="number" id="ga" step="any" aria-label="x"> kg, Rucksack = <input type="number" id="gx" step="any" aria-label="Gewicht Rucksack Frau Meziu"> kg<br>Papa: x = <input type="number" id="gb" step="any" aria-label="x Papa"> kg, Rucksack = <input type="number" id="gy" step="any" aria-label="Gewicht Rucksack Papa"> kg<br>Schwerer ist der Rucksack von <select id="gg" aria-label="Wer trägt den schwereren Rucksack"><option value="">?</option><option value="m">Frau Meziu</option><option value="p">Papa</option></select> <button class="go" id="ck2">Prüfen</button><button id="clr2">Neu eintragen</button></div>
+  <div id="cmsg" aria-live="polite"></div>
+  </div>
+<details class="card" id="help"><summary>Hilfe: Rechne Schritt für Schritt mit der Waage</summary>
+  <div class="ops" id="ops" style="margin-top:10px">
+   <button class="op" data-o="+" aria-pressed="false">+</button><button class="op" data-o="-" aria-pressed="true">−</button><button class="op" data-o="*" aria-pressed="false">·</button><button class="op" data-o=":" aria-pressed="false">:</button>
+   <input type="number" id="n" min="1" max="99" value="1" aria-label="Zahl">
+   <span id="tgt" class="row"><button class="tg2" data-t="x" aria-pressed="false" id="tgx">x</button><button class="tg2" data-t="k" aria-pressed="true">Zahl</button></span>
+  </div>
+  <div class="row"><button class="go" id="go">Auf beiden Seiten rechnen</button><button id="undo">↶ Zurück</button><button id="rst">Neu</button></div>
+  <div id="msg" aria-live="polite"></div>
+  <div id="steps"></div></details>
+</div></div>
+
+</main>
+<button id="fsb" aria-label="Vollbild">⛶ Vollbild</button>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var PH=["Rechne zuerst im Heft.","Trage dein Ergebnis ein.","Drücke „Prüfen“. Die Waage zeigt, ob es stimmt."];
+var VH=["Bestimme die Gleichung.","Stehe auf, wenn du sie kennst.","Berechnet dann im Team x."];
+var UH=["Rechne zuerst im Heft.","Trage dein Ergebnis ein.","Drücke „Prüfen“."];
+var PW=["Lies den Text im Heft.","Schreibe die Gleichung auf.","Trage sie ein. Die Waage zeigt, ob sie stimmt."];
+var RH=["Schreibe die Gleichung ab.","Vereinfache und rechne im Heft.","Trage dein Ergebnis ein und drücke „Prüfen“."];
+var TASKS=[
+ {t:"Aufgabe 1",g:"Vorwissen",q:[1,6,0,15],v:"x",grp:"v",vw:1,lab:"1"},
+ {t:"Aufgabe 2",g:"Vorwissen",q:[3,0,0,21],v:"x",grp:"v",vw:1,lab:"2"},
+ {t:"Aufgabe 3",g:"Vorwissen",q:[2,3,1,9],v:"x",grp:"v",vw:1,lab:"3"},
+ {t:"Aufgabe 4",g:"Vorwissen",q:[4,2,1,14],v:"x",grp:"v",vw:1,lab:"4"},
+ {t:"Rucksack von Frau Meziu",g:"Leite die Gleichung aus dem Text her",q:[5,5,2,11],raw:"4x + 2 + x + 3 = 2x + 11",v:"x",hint:PW,grp:"p",lab:"Frau Meziu",kg:1,vw:1,blind:1,three:1},
+ {t:"Rucksack von Papa",g:"Leite die Gleichung aus dem Text her",q:[4,11,2,15],raw:"3x + 5 + x + 6 = 2x + 15",v:"x",hint:PW,grp:"p",lab:"Papa",kg:1,vw:1,blind:1,three:1},
+ {t:"Die Wette",g:"Wer trägt den schwereren Rucksack?",total:1,v:"x",kg:1,grp:"p",lab:"Wette"},
+ {t:"Zusatz",g:"Nur für schnelle Paare",q:[4,9,2,13],raw:"3x + 4 + x + 5 = 2x + 13",v:"x",hint:RH,grp:"p",lab:"Zusatz",kg:1},
+ {t:"Eigene Gleichung",g:"aus dem Heft",q:[1,3,0,7],own:1,v:"x",grp:"p",lab:"Eigene Gleichung"},
+ {t:"Aufgabe 1 a)",g:"Heft **",q:[1,6,0,15],v:"x",grp:"u",lab:"1a"},
+ {t:"Aufgabe 1 b)",g:"Heft **",q:[3,0,0,21],v:"x",grp:"u",lab:"1b"},
+ {t:"Aufgabe 1 c)",g:"Heft **",q:[5,4,0,24],raw:"2x + 3x + 4 = 24",v:"x",hint:RH,grp:"u",lab:"1c"},
+ {t:"Noch mehr Rucksäcke a)",g:"Heft **",q:[4,3,0,19],v:"x",grp:"u",lab:"N1"},
+ {t:"Noch mehr Rucksäcke b)",g:"Heft **",q:[5,2,0,27],v:"x",grp:"u",lab:"N2"},
+ {t:"Noch mehr Rucksäcke c)",g:"Heft **",q:[5,6,4,14],raw:"2x + 3x + 6 = 4x + 14",v:"x",hint:RH,grp:"u",lab:"N3"},
+ {t:"Aufgabe 1 a)",g:"Heft *",q:[3,8,1,14],v:"x",grp:"s",lab:"1a"},
+ {t:"Aufgabe 1 b)",g:"Heft *",q:[5,2,2,17],v:"x",grp:"s",lab:"1b"},
+ {t:"Aufgabe 1 c)",g:"Heft *",q:[5,5,2,20],raw:"3x + 4 + 2x + 1 = 2x + 20",v:"x",hint:RH,grp:"s",lab:"1c"},
+ {t:"Noch mehr Rucksäcke a)",g:"Heft *",q:[6,2,3,14],v:"x",grp:"s",lab:"N1"},
+ {t:"Noch mehr Rucksäcke b)",g:"Heft *",q:[5,5,1,25],raw:"2x + 5 + 3x = x + 25",v:"x",hint:RH,grp:"s",lab:"N2"},
+ {t:"Noch mehr Rucksäcke c)",g:"Heft *",q:[7,3,3,23],raw:"5x + 3 + 2x = 3x + 23",v:"x",hint:RH,grp:"s",lab:"N3"}];
+var OWN=0;TASKS.forEach(function(t,i){if(t.own)OWN=i});var eqOk=true,ent=null;
+var cur=0,hist=[],op="-",tg="k",guess=null,V="x",tot=null;
+function solve(q){return (q[3]-q[1])/(q[0]-q[2])}
+var TXM=solve(TASKS[4].q),TXD=solve(TASKS[5].q),WM=TASKS[4].q[0]*TXM+TASKS[4].q[1],WD=TASKS[5].q[0]*TXD+TASKS[5].q[1];
+var NS="http://www.w3.org/2000/svg";
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function side(c,k){if(!c&&!k)return"0";var s=[];if(c)s.push((c==1?"":c)+V);if(k)s.push(String(k));return s.join(" + ")}
+function eqs(q){return side(q[0],q[1])+" = "+side(q[2],q[3])}
+function S(){return hist[hist.length-1].q}
+function same(a,b){return Math.abs(a-b)<1e-9}
+function pan(g,c,k,shown){
+  g.textContent="";
+  el("line",{x1:0,y1:0,x2:-150,y2:165,stroke:"var(--navy)","stroke-width":3},g);
+  el("line",{x1:0,y1:0,x2:150,y2:165,stroke:"var(--navy)","stroke-width":3},g);
+  el("polygon",{points:"-185,165 185,165 140,195 -140,195",fill:"var(--navy)"},g);
+  var cw=62,gap=6,x=-170,y=165;
+  if(c>5){
+    el("rect",{x:x,y:y-cw,width:150,height:cw,rx:7,fill:"var(--blk)",stroke:"var(--blks)","stroke-width":3},g);
+    var tt=el("text",{x:x+75,y:y-cw/2+9,"text-anchor":"middle","font-size":26,"font-weight":700,fill:"#fff"},g);tt.textContent=shown!==null?c+" · "+shown:c+V;
+    x+=150+10;
+  }else if(c){var per=c>3?3:c;
+    for(var i=0;i<c;i++){var cx0=x+(i%per)*(cw+gap),cy0=y-cw-Math.floor(i/per)*(cw+gap);
+      el("rect",{x:cx0,y:cy0,width:cw,height:cw,rx:7,fill:"var(--blk)",stroke:"var(--blks)","stroke-width":3},g);
+      var t=el("text",{x:cx0+cw/2,y:cy0+cw/2+9,"text-anchor":"middle","font-size":shown!==null?26:30,"font-weight":700,fill:"#fff"},g);t.textContent=shown!==null?shown:V;}
+    x+=per*(cw+gap)+4;
+  }
+  if(k){
+    var nt=Math.floor(k/5),lo=k-nt*5,T=64,tg=6,r=9.5,avail=172-x;
+    var loW=lo?(lo>1?2:1)*22+8:0,one=nt*(T+tg)+loW,rows=one<=avail?1:2,cols=rows==1?nt:Math.ceil(nt/2);
+    for(var j=0;j<nt;j++){var tx=x+(j%cols)*(T+tg),ty=y-T-Math.floor(j/cols)*(T+tg);
+      el("rect",{x:tx,y:ty,width:T,height:T,rx:10,fill:"var(--ball)","fill-opacity":.22,stroke:"var(--balls)","stroke-opacity":.6,"stroke-width":2},g);
+      [[-17,-17],[17,-17],[0,0],[-17,17],[17,17]].forEach(function(o){el("circle",{cx:tx+T/2+o[0],cy:ty+T/2+o[1],r:r,fill:"var(--ball)",stroke:"var(--balls)","stroke-width":2.2},g)});}
+    if(lo){var lx=x+cols*(T+tg)+6;
+      for(var q=0;q<lo;q++)el("circle",{cx:lx+10+(q%2)*22,cy:y-10-Math.floor(q/2)*22-2,r:9.5,fill:"var(--ball)",stroke:"var(--balls)","stroke-width":2.4},g);}
+  }
+}
+function weights(g,items){ // items: [{txt,ball}]
+  g.textContent="";
+  el("line",{x1:0,y1:0,x2:-150,y2:165,stroke:"var(--navy)","stroke-width":3},g);
+  el("line",{x1:0,y1:0,x2:150,y2:165,stroke:"var(--navy)","stroke-width":3},g);
+  el("polygon",{points:"-185,165 185,165 140,195 -140,195",fill:"var(--navy)"},g);
+  var w=items.length>1?150:200,x=-170,y=165,cw=62;
+  items.forEach(function(it){
+    el("rect",{x:x,y:y-cw,width:w,height:cw,rx:it.ball?31:7,fill:it.ball?"var(--ball)":"var(--blk)",stroke:it.ball?"var(--balls)":"var(--blks)","stroke-width":3},g);
+    var t=el("text",{x:x+w/2,y:y-cw/2+9,"text-anchor":"middle","font-size":26,"font-weight":700,fill:it.ball?"#3a1d10":"#fff"},g);t.textContent=it.txt;
+    x+=w+6;});
+}
+function place(lv,rv,known){
+  var th=0;if(known&&!same(lv,rv)){th=Math.max(7,Math.min(13,Math.abs(rv-lv)*1.5));if(rv<lv)th=-th}
+  var rad=th*Math.PI/180,R=310,dx=R*Math.cos(rad),dy=R*Math.sin(rad);
+  $("beam").style.transform="rotate("+th+"deg)";
+  $("pl").style.transform="translate("+(500-dx)+"px,"+(200-dy)+"px)";
+  $("pr").style.transform="translate("+(500+dx)+"px,"+(200+dy)+"px)";
+}
+function draw(){
+  var T=TASKS[cur];
+  if(T.total){
+    $("eq").textContent="Wer trägt den schwereren Rucksack?";
+    if(tot){weights($("pl"),[{txt:"Meziu "+tot.x+" kg"}]);weights($("pr"),[{txt:"Papa "+tot.y+" kg",ball:1}]);place(tot.x,tot.y,true)}
+    else{weights($("pl"),[{txt:"Meziu"}]);weights($("pr"),[{txt:"Papa",ball:1}]);place(0,0,false)}
+    $("steps").innerHTML="";return}
+  var blindNow=T.vw&&!eqOk;
+  var sh=guess,q=sh!==null?hist[0].q:(blindNow&&ent?ent:(blindNow&&T.blind?[0,0,0,0]:S()));
+  var lv=sh===null?0:q[0]*sh+q[1],rv=sh===null?0:q[2]*sh+q[3];
+  pan($("pl"),q[0],q[1],sh);pan($("pr"),q[2],q[3],sh);
+  if(blindNow&&ent){var X=solve(T.q);place(ent[0]*X+ent[1],ent[2]*X+ent[3],true)}else place(lv,rv,sh!==null);
+  var hide=T.vw&&!eqOk;$("eq").textContent=hide?"? = ?":((T.raw&&hist.length<=2&&sh===null)?T.raw:eqs(q));$("eq").className=hide?"hid":"";
+  var h="";if(!hide)for(var i=0;i<hist.length;i++){var nx=hist[i+1];h+='<div class="st"><span>'+(hist[i].raw||eqs(hist[i].q))+'</span><b>'+(nx?nx.o:"")+'</b></div>';
+    if(nx&&nx.zw){var qq=hist[i].q,W=function(t){return nx.wr&&t.indexOf(" + ")>=0?"("+t+")":t};h+='<div class="st z"><span>'+W(side(qq[0],qq[1]))+'<span class="rd">'+nx.zw+'</span> = '+W(side(qq[2],qq[3]))+'<span class="rd">'+nx.zw+'</span></span></div>'}}
+  $("steps").innerHTML=h;
+}
+function msg(t,c){var m=$("msg");m.textContent=t;m.className=c||""}
+function cm(t,c){$("cmsg").textContent=t;$("cmsg").className=c||""}
+function solved(q){return (q[0]==1&&q[1]==0&&q[2]==0)||(q[2]==1&&q[3]==0&&q[0]==0)}
+function apply(){
+  var n=parseInt($("n").value,10);if(!(n>=1)){msg("Gib eine Zahl ein.","bad");return}
+  var q=S().slice(),lab,zw="",wr=0;
+  if(op=="+"||op=="-"){
+    var sg=op=="+"?1:-1,i=tg=="x"?[0,2]:[1,3];
+    if(sg<0&&(q[i[0]]<n||q[i[1]]<n)){msg("Das geht nicht: Es liegt nicht genug auf beiden Seiten.","bad");return}
+    q[i[0]]+=sg*n;q[i[1]]+=sg*n;var tx=(tg=="x"?(n==1?"":n)+V:String(n));lab="| "+(sg<0?"- ":"+ ")+tx;zw=(sg<0?" - ":" + ")+tx;
+  }else if(op=="*"){
+    if(n<2){msg("Mal 1 ändert nichts.","bad");return}
+    q=q.map(function(v){return v*n});if(Math.max.apply(null,q)>60){msg("Zu viele Teile. Wähle eine kleinere Zahl.","bad");return}lab="| · "+n;zw=" · "+n;wr=1;
+  }else{
+    if(n<2){msg("Durch 1 ändert nichts.","bad");return}
+    if(q.some(function(v){return v%n})){msg("Das geht nicht auf: Alle Zahlen müssen durch "+n+" teilbar sein.","bad");return}
+    q=q.map(function(v){return v/n});lab="| : "+n;zw=" : "+n;wr=1;
+  }
+  guess=null;cm("");
+  hist.push({q:q,o:lab,zw:zw,wr:wr});draw();
+  if(solved(q)){msg("Geschafft! "+V+" = "+(q[0]==1?q[3]:q[1])+".","ok")}else msg("");
+}
+function tilt(lv,rv){return rv>lv?"Die Waage kippt nach rechts.":"Die Waage kippt nach links."}
+function check(){
+  var T=TASKS[cur];
+  if(T.total){
+    var f=function(k){return parseFloat($(k).value.replace(",","."))},x=f("gx"),y=f("gy"),a=f("ga"),b=f("gb"),w=$("gg").value;
+    if(isNaN(x)||isNaN(y)||isNaN(a)||isNaN(b)){cm("Trage x und beide Rucksackgewichte ein.","bad");return}
+    tot={x:x,y:y};draw();
+    if(!same(a,TXM)||!same(b,TXD)){cm("✗ Prüfe zuerst x. Setze es dann in beide Rucksäcke ein. "+tilt(x,y),"bad");return}
+    if(same(x,WM)&&same(y,WD)){
+      if(w=="p")cm("✓ Stimmt! Meziu "+x+" kg, Papa "+y+" kg. Papa trägt den schwereren Rucksack.","ok");
+      else cm("✓ Die Gewichte stimmen. Wohin kippt die Waage? Wähle, wer schwerer ist.","bad")}
+    else cm("✗ Das passt noch nicht. Berechne zuerst x. Setze es dann in beide Rucksäcke ein. "+tilt(x,y),"bad");
+    return}
+  if(T.vw&&!eqOk){cm("Trage zuerst die Gleichung ein.","bad");return}
+  var g=parseFloat($("g").value.replace(",","."));var q=hist[0].q;
+  if(isNaN(g)){cm("Gib dein "+V+" ein.","bad");return}
+  guess=g;
+  var lv=q[0]*g+q[1],rv=q[2]*g+q[3];
+  draw();
+  if(same(lv,rv))cm("✓ Gleichgewicht! "+V+" = "+g+" stimmt.","ok");
+  else cm("✗ Links: "+lv+"   Rechts: "+rv+". "+tilt(lv,rv)+" Rechne noch einmal.","bad");
+  msg("");
+}
+function setV(v){V=v;[].forEach.call(document.querySelectorAll(".vl"),function(e){e.textContent=v});$("tgx").textContent=v}
+function pick(i){cur=i;var T=TASKS[i];tot=null;guess=null;
+  if(T.q){hist=[{q:T.q.slice(),o:"",raw:T.raw}];if(T.raw&&!T.own)hist.push({q:T.q.slice(),o:"Vereinfachen"})}
+  setV(T.own?V:T.v);if(!T.own&&T.v!==V)setV(T.v);
+  document.querySelectorAll(".vb").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v==V)});
+  ent=null;eqOk=!T.vw;$("veq").style.display=T.vw?"block":"none";["va","vb","vc","vd","ve","vf"].forEach(function(k){$(k).value=""});$("veq").querySelector(".opt3").className="opt3"+(T.three?" on":"");$("vmsg").textContent="";$("vmsg").className="";
+  $("merke").style.display=T.merke?"block":"none";["m1","m2"].forEach(function(k){$(k).value=""});$("mmsg").textContent="";$("mfull").style.display="none";
+  $("own").style.display=T.own?"block":"none";
+  $("one").style.display=T.total?"none":"flex";$("tot").style.display=T.total?"block":"none";
+  document.querySelectorAll(".kg").forEach(function(e){e.style.display=T.kg?"inline":"none"});
+  $("help").style.display=T.total||(T.vw&&!eqOk)?"none":"block";$("help").open=!!T.own;
+  $("ti").textContent=(T.grp=="u"||T.grp=="s")?"Heft "+(T.grp=="u"?"**":"*")+": "+T.t:T.t;$("tg").textContent="· "+T.g;
+  $("hint").innerHTML=(T.hint||(T.vw?VH:(T.grp=="p"?PH:UH))).map(function(x){return"<li>"+x+"</li>"}).join("");
+  $("h2c").textContent=T.total?"Wer hat gewonnen?":"Prüfe dein Ergebnis";
+  document.querySelectorAll("#nav button").forEach(function(b){b.setAttribute("aria-selected",+b.dataset.i==i)});
+  var pp=SEQ.indexOf(i);$("prv").disabled=pp<=0;$("nxt").disabled=pp<0||pp>=SEQ.length-1;
+  cm("");msg("");$("g").value="";["ga","gb","gx","gy","gg"].forEach(function(k){$(k).value=""});draw()}
+TASKS.forEach(function(t,i){var b=document.createElement("button");b.dataset.i=i;b.setAttribute("role","tab");
+  if(t.grp=="v"){b.className="tab";b.textContent=t.lab;b.onclick=function(){pick(i)};$("tv").appendChild(b)}
+  else if(t.grp=="p"){b.className="pill";b.textContent=t.lab;b.onclick=function(){pick(i)};$("tp").appendChild(b)}
+  else{b.className="tab";b.textContent=t.lab;b.onclick=function(){pick(i)};$(t.grp=="s"?"ts":"tu").appendChild(b)}});
+var pen=document.createElement("button");pen.className="tab";pen.dataset.i=OWN;pen.setAttribute("role","tab");pen.textContent="✎";pen.setAttribute("aria-label","Eigene Gleichung");pen.onclick=function(){pick(OWN)};$("tu").appendChild(pen);
+[].forEach.call(document.querySelectorAll("#ops .op"),function(b){b.onclick=function(){op=b.dataset.o;[].forEach.call(document.querySelectorAll("#ops .op"),function(x){x.setAttribute("aria-pressed",x==b)});$("tgt").style.display=(op=="+"||op=="-")?"flex":"none"}});
+[].forEach.call(document.querySelectorAll(".tg2"),function(b){b.onclick=function(){tg=b.dataset.t;[].forEach.call(document.querySelectorAll(".tg2"),function(x){x.setAttribute("aria-pressed",x==b)})}});
+[].forEach.call(document.querySelectorAll(".vb"),function(b){b.onclick=function(){setV(b.dataset.v);document.querySelectorAll(".vb").forEach(function(x){x.setAttribute("aria-pressed",x==b)});draw()}});
+$("ob2").onclick=function(){var v=["oa","ob","oc","od"].map(function(i){return parseInt($(i).value,10)});
+ if(v.some(function(x){return !(x>=0&&x<=99)})||v[0]+v[2]<1){msg("Gib vier Zahlen von 0 bis 99 ein.","bad");return}
+ hist=[{q:v,o:""}];guess=null;cm("");msg("");draw()};
+$("vck").onclick=function(){var T=TASKS[cur],q=T.q,r=["va","vb","vc","vd","ve","vf"].map(function(k){var x=$(k).value.trim();return x===""?(k=="ve"||k=="vf")&&!T.three?0:NaN:parseInt(x,10)}),v=[r[0]+r[4],r[1]+r[5],r[2],r[3]];if(r.some(isNaN))v=[NaN];
+ var m=$("vmsg");if(v.some(isNaN)){m.className="bad";m.textContent="Fülle alle vier Felder aus (auch 0 oder 1).";return}
+ var X=solve(q),lv=v[0]*X+v[1],rv=v[2]*X+v[3];
+ if(v[0]==q[0]&&v[1]==q[1]&&v[2]==q[2]&&v[3]==q[3]){eqOk=true;ent=null;m.className="ok";m.textContent="✓ Gleichgewicht! Deine Gleichung stimmt: "+eqs(q)+". Berechne jetzt "+V+".";$("help").style.display="block";draw()}
+ else{ent=v;draw();m.className="bad";
+  m.textContent=same(lv,rv)?"Die Waage ist im Gleichgewicht, aber das ist nicht die Gleichung der Aufgabe. Lies noch einmal.":"✗ Die Waage kippt nach "+(rv>lv?"rechts":"links")+". Deine Gleichung stimmt nicht. Lies noch einmal."}};
+["va","vb","vc","vd","ve","vf"].forEach(function(k){$(k).addEventListener("input",function(){if(ent){ent=null;$("vmsg").textContent="";draw()}})});
+$("mck").onclick=function(){var a=$("m1").value.trim().toLowerCase(),b=$("m2").value.trim().toLowerCase(),m=$("mmsg");
+ var ok1=a=="gleichgewicht",ok2=b=="rechts"||b=="rechten seite"||b=="auf der rechten seite";
+ if(ok1&&ok2){m.className="ok";m.textContent="✓ Genau! Das ist der Merksatz.";$("mfull").style.display="block"}
+ else{m.className="bad";m.textContent=(!ok1&&!ok2)?"Noch nicht. Denke an die Waage.":(!ok1?"Die erste Lücke stimmt noch nicht. Denke an die Waage.":"Die zweite Lücke stimmt noch nicht.")}};
+var SEQ=[];TASKS.forEach(function(t,i){if(t.grp!="u"&&t.grp!="s")SEQ.push(i)});
+function step(d){var p=SEQ.indexOf(cur),n=p<0?(d>0?0:SEQ.length-1):p+d;if(n>=0&&n<SEQ.length)pick(SEQ[n])}
+$("nxt").onclick=function(){step(1)};$("prv").onclick=function(){step(-1)};
+$("go").onclick=apply;$("ck").onclick=check;$("ck2").onclick=check;
+$("undo").onclick=function(){if(hist.length>(TASKS[cur].raw&&!TASKS[cur].own?2:1)){hist.pop();guess=null;cm("");msg("");draw()}};
+$("rst").onclick=function(){var v=V;pick(cur);if(TASKS[cur].own){setV(v);draw()}};
+$("clr2").onclick=$("clr").onclick=function(){guess=null;tot=null;$("g").value="";["ga","gb","gx","gy","gg"].forEach(function(k){$(k).value=""});cm("");draw()};
+["g","ga","gb","gx","gy","gg"].forEach(function(k){$(k).addEventListener("keydown",function(e){if(e.key=="Enter")check()})});
+pick(0);
+})();
+</script>
+<script>(function(){var b=document.getElementById("fsb"),d=document,e=d.documentElement;
+function on(){return !!(d.fullscreenElement||d.webkitFullscreenElement)||d.body.classList.contains("fs")}
+function upd(){b.textContent=on()?"✕ Vollbild beenden":"⛶ Vollbild"}
+b.onclick=function(){
+ if(on()){d.body.classList.remove("fs");var x=d.exitFullscreen||d.webkitExitFullscreen;if((d.fullscreenElement||d.webkitFullscreenElement)&&x)x.call(d);upd();return}
+ d.body.classList.add("fs");var r=e.requestFullscreen||e.webkitRequestFullscreen;
+ try{var pr=r&&r.call(e);if(pr&&pr.catch)pr.catch(function(){})}catch(err){}
+ upd()};
+["fullscreenchange","webkitfullscreenchange"].forEach(function(n){d.addEventListener(n,function(){if(!(d.fullscreenElement||d.webkitFullscreenElement))d.body.classList.remove("fs");upd()})});
+})();
+</script></body></html>
