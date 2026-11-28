@@ -162,16 +162,22 @@ function pan(g,c,k,shown){
   if(c>5){
     el("rect",{x:x,y:y-cw,width:150,height:cw,rx:7,fill:"var(--blk)",stroke:"var(--blks)","stroke-width":3},g);
     var tt=el("text",{x:x+75,y:y-cw/2+9,"text-anchor":"middle","font-size":26,"font-weight":700,fill:"#fff"},g);tt.textContent=shown!==null?c+" · "+shown:c+V;
-    x+=150+gap;
-  }else for(var i=0;i<c;i++){
-    el("rect",{x:x,y:y-cw,width:cw,height:cw,rx:7,fill:"var(--blk)",stroke:"var(--blks)","stroke-width":3},g);
-    var t=el("text",{x:x+cw/2,y:y-cw/2+9,"text-anchor":"middle","font-size":shown!==null?26:30,"font-weight":700,fill:"#fff"},g);t.textContent=shown!==null?shown:V;
-    x+=cw+gap;
+    x+=150+10;
+  }else if(c){var per=c>3?3:c;
+    for(var i=0;i<c;i++){var cx0=x+(i%per)*(cw+gap),cy0=y-cw-Math.floor(i/per)*(cw+gap);
+      el("rect",{x:cx0,y:cy0,width:cw,height:cw,rx:7,fill:"var(--blk)",stroke:"var(--blks)","stroke-width":3},g);
+      var t=el("text",{x:cx0+cw/2,y:cy0+cw/2+9,"text-anchor":"middle","font-size":shown!==null?26:30,"font-weight":700,fill:"#fff"},g);t.textContent=shown!==null?shown:V;}
+    x+=per*(cw+gap)+4;
   }
-  if(k){var r=11,d=25,nb=Math.ceil(k/5),gp=12,bx=x+r+4;
-    for(var j=0;j<nb;j++){var n=Math.min(5,k-j*5),cx=bx+j*(d+gp);
-      if(n==5)el("rect",{x:cx-r-4,y:y-5*d-2,width:2*r+8,height:5*d+4,rx:10,fill:"var(--ball)","fill-opacity":.18,stroke:"var(--balls)","stroke-opacity":.5,"stroke-width":1.5},g);
-      for(var i2=0;i2<n;i2++)el("circle",{cx:cx,cy:y-r-2-i2*d,r:r,fill:"var(--ball)",stroke:"var(--balls)","stroke-width":2.5},g);}}
+  if(k){
+    var nt=Math.floor(k/5),lo=k-nt*5,T=64,tg=6,r=9.5,avail=172-x;
+    var loW=lo?(lo>1?2:1)*22+8:0,one=nt*(T+tg)+loW,rows=one<=avail?1:2,cols=rows==1?nt:Math.ceil(nt/2);
+    for(var j=0;j<nt;j++){var tx=x+(j%cols)*(T+tg),ty=y-T-Math.floor(j/cols)*(T+tg);
+      el("rect",{x:tx,y:ty,width:T,height:T,rx:10,fill:"var(--ball)","fill-opacity":.22,stroke:"var(--balls)","stroke-opacity":.6,"stroke-width":2},g);
+      [[-17,-17],[17,-17],[0,0],[-17,17],[17,17]].forEach(function(o){el("circle",{cx:tx+T/2+o[0],cy:ty+T/2+o[1],r:r,fill:"var(--ball)",stroke:"var(--balls)","stroke-width":2.2},g)});}
+    if(lo){var lx=x+cols*(T+tg)+6;
+      for(var q=0;q<lo;q++)el("circle",{cx:lx+10+(q%2)*22,cy:y-10-Math.floor(q/2)*22-2,r:9.5,fill:"var(--ball)",stroke:"var(--balls)","stroke-width":2.4},g);}
+  }
 }
 function weights(g,items){ // items: [{txt,ball}]
   g.textContent="";
