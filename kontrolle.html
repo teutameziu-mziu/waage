@@ -66,8 +66,8 @@ details summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1.1re
 #nav details{margin-top:8px}
 </style></head><body><main>
 <div class="card" id="nav">
- <div class="grp"><span class="gl">Vorwissen</span><span class="grp" id="tv"></span><span class="gl" style="min-width:0;margin-left:14px">Pakete knacken</span><span class="grp" id="tp"></span></div>
- <details><summary>Übungsheft-Aufgaben</summary><div class="grp" style="margin-top:6px"><span class="grp" id="tu"></span></div></details>
+ <div class="grp"><span class="gl">Vorwissen</span><span class="grp" id="tv"></span><span class="gl" style="min-width:0;margin-left:14px">Weihnachtspakete</span><span class="grp" id="tp"></span></div>
+ <details><summary>Heft-Aufgaben</summary><div class="grp" style="margin-top:6px"><span class="gl" style="min-width:0">Heft **</span><span class="grp" id="tu"></span><span class="gl" style="min-width:0;margin-left:14px">Heft *</span><span class="grp" id="ts"></span></div></details>
 </div>
 <div class="card" id="hd"><div><span class="ti" id="ti"></span> <span class="tg" id="tg"></span></div><span class="navb"><button id="prv" aria-label="Vorherige Aufgabe">← Zurück</button> <button class="go" id="nxt">Weiter →</button></span>
  <ol class="steps3 hint" id="hint" style="margin-top:6px;padding:8px 12px 8px 2em"></ol></div>
@@ -87,15 +87,15 @@ details summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1.1re
 </div>
 <div id="right">
 <div class="card" id="veq" style="display:none"><h2>Trage die Gleichung ein</h2>
- <div class="eqf"><input type="number" id="va" min="0" max="99" aria-label="Zahl vor x links"> · x + <input type="number" id="vb" min="0" max="99" aria-label="Zahl links"> = <input type="number" id="vc" min="0" max="99" aria-label="Zahl vor x rechts"> · x + <input type="number" id="vd" min="0" max="99" aria-label="Zahl rechts"></div><div class="eqb"><button class="go" id="vck">Gleichung prüfen</button></div>
+ <div class="eqf"><input type="number" id="va" min="0" max="99" aria-label="Zahl vor x links"> x + <input type="number" id="vb" min="0" max="99" aria-label="Zahl links"> = <input type="number" id="vc" min="0" max="99" aria-label="Zahl vor x rechts"> x + <input type="number" id="vd" min="0" max="99" aria-label="Zahl rechts"></div><div class="eqb"><button class="go" id="vck">Gleichung prüfen</button></div>
  <div id="vmsg" style="font-weight:700;font-size:1.2rem;min-height:1.4em" aria-live="polite"></div></div>
 <div class="card" id="own" style="display:none"><h2>Gleichung aus dem Heft eingeben</h2>
  <div class="row" style="margin-bottom:8px">Buchstabe: <button class="vb" data-v="x" aria-pressed="true">x</button><button class="vb" data-v="y" aria-pressed="false">y</button><button class="vb" data-v="z" aria-pressed="false">z</button></div>
- <div class="eqf"><input type="number" id="oa" min="0" max="99" value="1" aria-label="Zahl vor dem Buchstaben links"> · <span class="vl">x</span> + <input type="number" id="ob" min="0" max="99" value="3" aria-label="Zahl links"> = <input type="number" id="oc" min="0" max="99" value="0" aria-label="Zahl vor dem Buchstaben rechts"> · <span class="vl">x</span> + <input type="number" id="od" min="0" max="99" value="7" aria-label="Zahl rechts"></div><div class="eqb"><button class="go" id="ob2">Waage bauen</button></div>
+ <div class="eqf"><input type="number" id="oa" min="0" max="99" value="1" aria-label="Zahl vor dem Buchstaben links"> <span class="vl">x</span> + <input type="number" id="ob" min="0" max="99" value="3" aria-label="Zahl links"> = <input type="number" id="oc" min="0" max="99" value="0" aria-label="Zahl vor dem Buchstaben rechts"> <span class="vl">x</span> + <input type="number" id="od" min="0" max="99" value="7" aria-label="Zahl rechts"></div><div class="eqb"><button class="go" id="ob2">Waage bauen</button></div>
  <div style="opacity:.8;margin-top:6px">Steht kein Buchstabe, schreibe 0. Steht „x“ allein, schreibe 1.</div></div>
 <div class="card"><h2 id="h2c">Prüfe dein Ergebnis</h2>
   <div class="row big" id="one"><span class="vl">x</span> = <input type="number" id="g" step="any" aria-label="Dein Ergebnis"><span class="kg"> kg</span><button class="go" id="ck">Prüfen</button><button id="clr">Neu eintragen</button></div>
-  <div class="row big" id="tot" style="display:none">x = <input type="number" id="gx" step="any" aria-label="Gewicht Paket A"> kg &nbsp; y = <input type="number" id="gy" step="any" aria-label="Gewicht Paket B"> kg<br>Gesamt = <input type="number" id="gg" step="any" aria-label="Gesamtgewicht"> kg <button class="go" id="ck2">Prüfen</button><button id="clr2">Neu eintragen</button></div>
+  <div class="row big" id="tot" style="display:none">Paket Meziu = <input type="number" id="gx" step="any" aria-label="Gewicht Paket Frau Meziu"> kg<br>Paket Decker = <input type="number" id="gy" step="any" aria-label="Gewicht Paket Herr Decker"> kg<br>Schwerer ist das Paket von <select id="gg" aria-label="Wer hat das schwerere Paket"><option value="">?</option><option value="m">Frau Meziu</option><option value="d">Herr Decker</option></select> <button class="go" id="ck2">Prüfen</button><button id="clr2">Neu eintragen</button></div>
   <div id="cmsg" aria-live="polite"></div>
   </div>
 <details class="card" id="help"><summary>Hilfe: Rechne Schritt für Schritt mit der Waage</summary>
@@ -116,28 +116,36 @@ var $=function(i){return document.getElementById(i)};
 var PH=["Rechne zuerst im Heft.","Trage dein Ergebnis ein.","Drücke „Prüfen“. Die Waage zeigt, ob es stimmt."];
 var VH=["Lies die Waage ab. Trage die Gleichung ein.","Bestimme x. Rechne im Heft.","Trage x ein und drücke „Prüfen“."];
 var UH=["Rechne zuerst im Heft.","Trage dein Ergebnis ein.","Drücke „Prüfen“."];
+var RH=["Schreibe die Gleichung ab.","Vereinfache und rechne im Heft.","Trage dein Ergebnis ein und drücke „Prüfen“."];
 var TASKS=[
  {t:"Aufgabe 1",g:"Vorwissen",q:[1,4,0,9],v:"x",grp:"v",vw:1,lab:"1"},
  {t:"Aufgabe 2",g:"Vorwissen",q:[3,2,0,11],v:"x",grp:"v",vw:1,lab:"2"},
  {t:"Aufgabe 3",g:"Vorwissen",q:[2,1,1,5],v:"x",grp:"v",vw:1,lab:"3"},
  {t:"Aufgabe 4",g:"Vorwissen · Hefteintrag",q:[4,2,1,8],v:"x",grp:"v",vw:1,lab:"4",merke:1},
- {t:"Paket A",g:"Paket von Frau Meziu",q:[2,3,0,11],v:"x",kg:1,grp:"p",lab:"Paket A"},
- {t:"Paket B",g:"Paket der Schwester",q:[3,4,1,14],v:"y",kg:1,grp:"p",lab:"Paket B"},
- {t:"Gesamtgewicht",g:"Paket A + Paket B",total:1,v:"x",kg:1,grp:"p",lab:"Gesamtgewicht"},
+ {t:"Paket von Frau Meziu",g:"Das Paket wiegt 22 kg",q:[5,7,0,22],raw:"4x + 3 + x + 4 = 22",v:"x",hint:RH,grp:"p",lab:"Frau Meziu",kg:1},
+ {t:"Paket von Herrn Decker",g:"Beide Seiten gleich schwer",q:[5,9,2,18],raw:"4x + 2 + x + 7 = 2x + 18",v:"x",hint:RH,grp:"p",lab:"Herr Decker",kg:1},
+ {t:"Die Wette",g:"Wer hat das schwerere Paket?",total:1,v:"x",kg:1,grp:"p",lab:"Wette"},
+ {t:"Zusatz",g:"Nur für schnelle Paare",q:[4,9,2,15],raw:"3x + 2 + x + 7 = 2x + 15",v:"x",hint:RH,grp:"p",lab:"Zusatz",kg:1},
  {t:"Eigene Gleichung",g:"aus dem Heft",q:[1,3,0,7],own:1,v:"x",grp:"p",lab:"Eigene Gleichung"},
- {t:"Subtrahieren",g:"Einzelarbeit",q:[1,4,0,9],v:"x",grp:"u"},
- {t:"Dividieren",g:"Einzelarbeit",q:[3,0,0,12],v:"x",grp:"u"},
- {t:"x subtrahieren",g:"Einzelarbeit",q:[2,0,1,6],v:"x",grp:"u"},
- {t:"Subtrahieren und Dividieren",g:"Partnerarbeit",q:[2,3,0,11],v:"x",grp:"u"},
- {t:"x und Zahl subtrahieren",g:"Partnerarbeit",q:[2,1,1,6],v:"x",grp:"u"},
- {t:"Alle Schritte",g:"Partnerarbeit",q:[3,2,1,8],v:"x",grp:"u"}];
-var OWN=7,eqOk=true;
+ {t:"Aufgabe 1 a)",g:"Heft **",q:[1,7,0,11],v:"x",grp:"u",lab:"1a"},
+ {t:"Aufgabe 1 b)",g:"Heft **",q:[5,0,0,20],v:"x",grp:"u",lab:"1b"},
+ {t:"Aufgabe 1 c)",g:"Heft **",q:[5,4,0,19],raw:"3x + 2x + 4 = 19",v:"x",hint:RH,grp:"u",lab:"1c"},
+ {t:"Noch mehr Pakete a)",g:"Heft **",q:[3,2,0,14],v:"x",grp:"u",lab:"N1"},
+ {t:"Noch mehr Pakete b)",g:"Heft **",q:[4,5,0,21],v:"x",grp:"u",lab:"N2"},
+ {t:"Noch mehr Pakete c)",g:"Heft **",q:[5,4,3,10],raw:"2x + 3x + 4 = 3x + 10",v:"x",hint:RH,grp:"u",lab:"N3"},
+ {t:"Aufgabe 1 a)",g:"Heft *",q:[3,7,1,13],v:"x",grp:"s",lab:"1a"},
+ {t:"Aufgabe 1 b)",g:"Heft *",q:[4,5,2,13],v:"x",grp:"s",lab:"1b"},
+ {t:"Aufgabe 1 c)",g:"Heft *",q:[5,4,2,16],raw:"2x + 3 + 3x + 1 = 2x + 16",v:"x",hint:RH,grp:"s",lab:"1c"},
+ {t:"Noch mehr Pakete a)",g:"Heft *",q:[5,3,2,15],v:"x",grp:"s",lab:"N1"},
+ {t:"Noch mehr Pakete b)",g:"Heft *",q:[6,4,2,20],raw:"3x + 4 + 3x = 2x + 20",v:"x",hint:RH,grp:"s",lab:"N2"},
+ {t:"Noch mehr Pakete c)",g:"Heft *",q:[7,1,4,13],raw:"4x + 1 + 3x = 4x + 13",v:"x",hint:RH,grp:"s",lab:"N3"}];
+var OWN=8,eqOk=true;
 var cur=0,hist=[],op="-",tg="k",guess=null,V="x",tot=null;
 function solve(q){return (q[3]-q[1])/(q[0]-q[2])}
-var TA=solve(TASKS[4].q),TB=solve(TASKS[5].q);
+var TX=solve(TASKS[4].q),WM=TASKS[4].q[0]*TX+TASKS[4].q[1],WD=TASKS[5].q[0]*TX+TASKS[5].q[1];
 var NS="http://www.w3.org/2000/svg";
 function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
-function side(c,k){if(!c&&!k)return"0";var s=[];if(c)s.push(c+" · "+V);if(k)s.push(String(k));return s.join(" + ")}
+function side(c,k){if(!c&&!k)return"0";var s=[];if(c)s.push((c==1?"":c)+V);if(k)s.push(String(k));return s.join(" + ")}
 function eqs(q){return side(q[0],q[1])+" = "+side(q[2],q[3])}
 function S(){return hist[hist.length-1].q}
 function same(a,b){return Math.abs(a-b)<1e-9}
@@ -149,7 +157,7 @@ function pan(g,c,k,shown){
   var cw=62,gap=6,x=-170,y=165;
   if(c>5){
     el("rect",{x:x,y:y-cw,width:150,height:cw,rx:7,fill:"var(--blk)",stroke:"var(--blks)","stroke-width":3},g);
-    var tt=el("text",{x:x+75,y:y-cw/2+9,"text-anchor":"middle","font-size":26,"font-weight":700,fill:"#fff"},g);tt.textContent=shown!==null?c+" · "+shown:c+" · "+V;
+    var tt=el("text",{x:x+75,y:y-cw/2+9,"text-anchor":"middle","font-size":26,"font-weight":700,fill:"#fff"},g);tt.textContent=shown!==null?c+" · "+shown:c+V;
     x+=150+gap;
   }else for(var i=0;i<c;i++){
     el("rect",{x:x,y:y-cw,width:cw,height:cw,rx:7,fill:"var(--blk)",stroke:"var(--blks)","stroke-width":3},g);
@@ -183,16 +191,16 @@ function place(lv,rv,known){
 function draw(){
   var T=TASKS[cur];
   if(T.total){
-    $("eq").textContent="x + y = Gesamt";
-    if(tot){weights($("pl"),[{txt:"x = "+tot.x},{txt:"y = "+tot.y}]);weights($("pr"),[{txt:tot.G+" kg",ball:1}]);place(tot.x+tot.y,tot.G,true)}
-    else{weights($("pl"),[{txt:"x"},{txt:"y"}]);weights($("pr"),[{txt:"Gesamt",ball:1}]);place(0,0,false)}
+    $("eq").textContent="Wer hat das schwerere Paket?";
+    if(tot){weights($("pl"),[{txt:"Meziu "+tot.x+" kg"}]);weights($("pr"),[{txt:"Decker "+tot.y+" kg",ball:1}]);place(tot.x,tot.y,true)}
+    else{weights($("pl"),[{txt:"Meziu"}]);weights($("pr"),[{txt:"Decker",ball:1}]);place(0,0,false)}
     $("steps").innerHTML="";return}
   var sh=guess,q=sh!==null?hist[0].q:S();
   var lv=sh===null?0:q[0]*sh+q[1],rv=sh===null?0:q[2]*sh+q[3];
   pan($("pl"),q[0],q[1],sh);pan($("pr"),q[2],q[3],sh);
   place(lv,rv,sh!==null);
-  var hide=T.vw&&!eqOk;$("eq").textContent=hide?"? = ?":eqs(q);$("eq").className=hide?"hid":"";
-  var h="";if(!hide)for(var i=0;i<hist.length;i++){var nx=hist[i+1];h+='<div class="st"><span>'+eqs(hist[i].q)+'</span><b>'+(nx?nx.o:"")+'</b></div>';
+  var hide=T.vw&&!eqOk;$("eq").textContent=hide?"? = ?":((T.raw&&hist.length<=2&&sh===null)?T.raw:eqs(q));$("eq").className=hide?"hid":"";
+  var h="";if(!hide)for(var i=0;i<hist.length;i++){var nx=hist[i+1];h+='<div class="st"><span>'+(hist[i].raw||eqs(hist[i].q))+'</span><b>'+(nx?nx.o:"")+'</b></div>';
     if(nx&&nx.zw){var qq=hist[i].q,W=function(t){return nx.wr&&t.indexOf(" + ")>=0?"("+t+")":t};h+='<div class="st z"><span>'+W(side(qq[0],qq[1]))+'<span class="rd">'+nx.zw+'</span> = '+W(side(qq[2],qq[3]))+'<span class="rd">'+nx.zw+'</span></span></div>'}}
   $("steps").innerHTML=h;
 }
@@ -205,7 +213,7 @@ function apply(){
   if(op=="+"||op=="-"){
     var sg=op=="+"?1:-1,i=tg=="x"?[0,2]:[1,3];
     if(sg<0&&(q[i[0]]<n||q[i[1]]<n)){msg("Das geht nicht: Es liegt nicht genug auf beiden Seiten.","bad");return}
-    q[i[0]]+=sg*n;q[i[1]]+=sg*n;var tx=(tg=="x"?n+" · "+V:String(n));lab="| "+(sg<0?"- ":"+ ")+tx;zw=(sg<0?" - ":" + ")+tx;
+    q[i[0]]+=sg*n;q[i[1]]+=sg*n;var tx=(tg=="x"?(n==1?"":n)+V:String(n));lab="| "+(sg<0?"- ":"+ ")+tx;zw=(sg<0?" - ":" + ")+tx;
   }else if(op=="*"){
     if(n<2){msg("Mal 1 ändert nichts.","bad");return}
     q=q.map(function(v){return v*n});if(Math.max.apply(null,q)>60){msg("Zu viele Teile. Wähle eine kleinere Zahl.","bad");return}lab="| · "+n;zw=" · "+n;wr=1;
@@ -222,14 +230,13 @@ function tilt(lv,rv){return rv>lv?"Die Waage kippt nach rechts.":"Die Waage kipp
 function check(){
   var T=TASKS[cur];
   if(T.total){
-    var x=parseFloat($("gx").value.replace(",",".")),y=parseFloat($("gy").value.replace(",",".")),G=parseFloat($("gg").value.replace(",","."));
-    if(isNaN(x)||isNaN(y)||isNaN(G)){cm("Fülle alle drei Felder aus.","bad");return}
-    tot={x:x,y:y,G:G};draw();
-    if(same(x+y,G)){
-      if(!same(x,TA)){cm("✓ Gesamt stimmt: "+x+" + "+y+" = "+G+". Aber dein x passt nicht zu Paket A. Prüfe Paket A noch einmal.","bad")}
-      else if(!same(y,TB)){cm("✓ Gesamt stimmt: "+x+" + "+y+" = "+G+". Aber dein y passt nicht zu Paket B. Prüfe Paket B noch einmal.","bad")}
-      else cm("✓ Gleichgewicht! "+x+" + "+y+" = "+G+". Das Gesamtgewicht stimmt.","ok")}
-    else cm("✗ Links: "+(x+y)+"   Rechts: "+G+". "+tilt(x+y,G)+" Rechne noch einmal.","bad");
+    var x=parseFloat($("gx").value.replace(",",".")),y=parseFloat($("gy").value.replace(",",".")),w=$("gg").value;
+    if(isNaN(x)||isNaN(y)){cm("Trage beide Gewichte ein. Setze dein x in beide Pakete ein.","bad");return}
+    tot={x:x,y:y};draw();
+    if(same(x,WM)&&same(y,WD)){
+      if(w=="d")cm("✓ Stimmt! Meziu "+x+" kg, Decker "+y+" kg. Herr Decker hat das schwerere Paket.","ok");
+      else cm("✓ Die Gewichte stimmen. Wohin kippt die Waage? Wähle, wer schwerer ist.","bad")}
+    else cm("✗ Das passt noch nicht. Berechne zuerst x. Setze es dann in beide Pakete ein. "+tilt(x,y),"bad");
     return}
   if(T.vw&&!eqOk){cm("Trage zuerst die Gleichung ein.","bad");return}
   var g=parseFloat($("g").value.replace(",","."));var q=hist[0].q;
@@ -243,7 +250,7 @@ function check(){
 }
 function setV(v){V=v;[].forEach.call(document.querySelectorAll(".vl"),function(e){e.textContent=v});$("tgx").textContent=v}
 function pick(i){cur=i;var T=TASKS[i];tot=null;guess=null;
-  if(T.q)hist=[{q:T.q.slice(),o:""}];
+  if(T.q){hist=[{q:T.q.slice(),o:"",raw:T.raw}];if(T.raw&&!T.own)hist.push({q:T.q.slice(),o:"Vereinfachen"})}
   setV(T.own?V:T.v);if(!T.own&&T.v!==V)setV(T.v);
   document.querySelectorAll(".vb").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v==V)});
   eqOk=!T.vw;$("veq").style.display=T.vw?"block":"none";["va","vb","vc","vd"].forEach(function(k){$(k).value=""});$("vmsg").textContent="";$("vmsg").className="";
@@ -251,17 +258,17 @@ function pick(i){cur=i;var T=TASKS[i];tot=null;guess=null;
   $("own").style.display=T.own?"block":"none";
   $("one").style.display=T.total?"none":"flex";$("tot").style.display=T.total?"block":"none";
   document.querySelectorAll(".kg").forEach(function(e){e.style.display=T.kg?"inline":"none"});
-  $("help").style.display=T.total||(T.vw&&!eqOk)?"none":"block";$("help").open=T.grp=="u"||!!T.own;
-  $("ti").textContent=T.grp=="u"?"Übungsheft "+(i-OWN)+": "+T.t:T.t;$("tg").textContent="· "+T.g;
+  $("help").style.display=T.total||(T.vw&&!eqOk)?"none":"block";$("help").open=T.grp=="u"||T.grp=="s"||!!T.own;
+  $("ti").textContent=(T.grp=="u"||T.grp=="s")?"Heft "+(T.grp=="u"?"**":"*")+": "+T.t:T.t;$("tg").textContent="· "+T.g;
   $("hint").innerHTML=(T.hint||(T.vw?VH:(T.grp=="p"?PH:UH))).map(function(x){return"<li>"+x+"</li>"}).join("");
-  $("h2c").textContent=T.total?"Prüfe euer Gesamtgewicht":"Prüfe dein Ergebnis";
+  $("h2c").textContent=T.total?"Wer hat gewonnen?":"Prüfe dein Ergebnis";
   document.querySelectorAll("#nav button").forEach(function(b){b.setAttribute("aria-selected",+b.dataset.i==i)});
   var pp=SEQ.indexOf(i);$("prv").disabled=pp<=0;$("nxt").disabled=pp<0||pp>=SEQ.length-1;
   cm("");msg("");$("g").value="";["gx","gy","gg"].forEach(function(k){$(k).value=""});draw()}
 TASKS.forEach(function(t,i){var b=document.createElement("button");b.dataset.i=i;b.setAttribute("role","tab");
   if(t.grp=="v"){b.className="tab";b.textContent=t.lab;b.onclick=function(){pick(i)};$("tv").appendChild(b)}
   else if(t.grp=="p"){b.className="pill";b.textContent=t.lab;b.onclick=function(){pick(i)};$("tp").appendChild(b)}
-  else{b.className="tab";b.textContent=i-OWN;b.onclick=function(){pick(i)};$("tu").appendChild(b)}});
+  else{b.className="tab";b.textContent=t.lab;b.onclick=function(){pick(i)};$(t.grp=="s"?"ts":"tu").appendChild(b)}});
 var pen=document.createElement("button");pen.className="tab";pen.dataset.i=OWN;pen.setAttribute("role","tab");pen.textContent="✎";pen.setAttribute("aria-label","Eigene Gleichung");pen.onclick=function(){pick(OWN)};$("tu").appendChild(pen);
 [].forEach.call(document.querySelectorAll("#ops .op"),function(b){b.onclick=function(){op=b.dataset.o;[].forEach.call(document.querySelectorAll("#ops .op"),function(x){x.setAttribute("aria-pressed",x==b)});$("tgt").style.display=(op=="+"||op=="-")?"flex":"none"}});
 [].forEach.call(document.querySelectorAll(".tg2"),function(b){b.onclick=function(){tg=b.dataset.t;[].forEach.call(document.querySelectorAll(".tg2"),function(x){x.setAttribute("aria-pressed",x==b)})}});
@@ -278,11 +285,11 @@ $("mck").onclick=function(){var a=$("m1").value.trim().toLowerCase(),b=$("m2").v
  var ok1=a=="gleichgewicht",ok2=b=="rechts"||b=="rechten seite"||b=="auf der rechten seite";
  if(ok1&&ok2){m.className="ok";m.textContent="✓ Genau! Das ist der Merksatz.";$("mfull").style.display="block"}
  else{m.className="bad";m.textContent=(!ok1&&!ok2)?"Noch nicht. Denke an die Waage.":(!ok1?"Die erste Lücke stimmt noch nicht. Denke an die Waage.":"Die zweite Lücke stimmt noch nicht.")}};
-var SEQ=[];TASKS.forEach(function(t,i){if(t.grp!="u")SEQ.push(i)});
+var SEQ=[];TASKS.forEach(function(t,i){if(t.grp!="u"&&t.grp!="s")SEQ.push(i)});
 function step(d){var p=SEQ.indexOf(cur),n=p<0?(d>0?0:SEQ.length-1):p+d;if(n>=0&&n<SEQ.length)pick(SEQ[n])}
 $("nxt").onclick=function(){step(1)};$("prv").onclick=function(){step(-1)};
 $("go").onclick=apply;$("ck").onclick=check;$("ck2").onclick=check;
-$("undo").onclick=function(){if(hist.length>1){hist.pop();guess=null;cm("");msg("");draw()}};
+$("undo").onclick=function(){if(hist.length>(TASKS[cur].raw&&!TASKS[cur].own?2:1)){hist.pop();guess=null;cm("");msg("");draw()}};
 $("rst").onclick=function(){var v=V;pick(cur);if(TASKS[cur].own){setV(v);draw()}};
 $("clr2").onclick=$("clr").onclick=function(){guess=null;tot=null;$("g").value="";["gx","gy","gg"].forEach(function(k){$(k).value=""});cm("");draw()};
 ["g","gx","gy","gg"].forEach(function(k){$(k).addEventListener("keydown",function(e){if(e.key=="Enter")check()})});
