@@ -97,7 +97,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1.1re
  <div style="opacity:.8;margin-top:6px">Steht kein Buchstabe, schreibe 0. Steht „x“ allein, schreibe 1.</div></div>
 <div class="card"><h2 id="h2c">Prüfe dein Ergebnis</h2>
   <div class="row big" id="one"><span class="vl">x</span> = <input type="number" id="g" step="any" aria-label="Dein Ergebnis"><span class="kg"> kg</span><button class="go" id="ck">Prüfen</button><button id="clr">Neu eintragen</button></div>
-  <div class="row big" id="tot" style="display:none">Frau Meziu: x = <input type="number" id="ga" step="any" aria-label="x"> kg, Rucksack = <input type="number" id="gx" step="any" aria-label="Gewicht Rucksack Frau Meziu"> kg<br>Papa: x = <input type="number" id="gb" step="any" aria-label="x Papa"> kg, Rucksack = <input type="number" id="gy" step="any" aria-label="Gewicht Rucksack Papa"> kg<br>Schwerer ist der Rucksack von <select id="gg" aria-label="Wer trägt den schwereren Rucksack"><option value="">?</option><option value="m">Frau Meziu</option><option value="p">Papa</option></select> <button class="go" id="ck2">Prüfen</button><button id="clr2">Neu eintragen</button></div>
+  <div class="row big" id="tot" style="display:none">Frau Meziu: x = <input type="number" id="ga" step="any" aria-label="x"> kg, Rucksack = <input type="number" id="gx" step="any" aria-label="Gewicht Rucksack Frau Meziu"> kg<br>Papa: y = <input type="number" id="gb" step="any" aria-label="y Papa"> kg, Rucksack = <input type="number" id="gy" step="any" aria-label="Gewicht Rucksack Papa"> kg<br>Schwerer ist der Rucksack von <select id="gg" aria-label="Wer trägt den schwereren Rucksack"><option value="">?</option><option value="m">Frau Meziu</option><option value="p">Papa</option></select> <button class="go" id="ck2">Prüfen</button><button id="clr2">Neu eintragen</button></div>
   <div id="cmsg" aria-live="polite"></div>
   </div>
 <details class="card" id="help"><summary>Hilfe: Rechne Schritt für Schritt mit der Waage</summary>
@@ -127,9 +127,9 @@ var TASKS=[
  {t:"Aufgabe 3",g:"Vorwissen",q:[2,3,1,9],v:"x",grp:"v",vw:1,lab:"3"},
  {t:"Aufgabe 4",g:"Vorwissen",q:[4,2,1,14],v:"x",grp:"v",vw:1,lab:"4"},
  {t:"Rucksack von Frau Meziu",g:"Leite die Gleichung aus dem Text her",q:[5,5,2,11],raw:"4x + 2 + x + 3 = 2x + 11",v:"x",hint:PW,grp:"p",lab:"Frau Meziu",kg:1,vw:1,blind:1,three:1},
- {t:"Rucksack von Papa",g:"Leite die Gleichung aus dem Text her",q:[4,11,2,15],raw:"3x + 5 + x + 6 = 2x + 15",v:"x",hint:PW,grp:"p",lab:"Papa",kg:1,vw:1,blind:1,three:1},
+ {t:"Rucksack von Papa",g:"Leite die Gleichung aus dem Text her",q:[4,11,2,15],raw:"3y + 5 + y + 6 = 2y + 15",v:"y",hint:PW,grp:"p",lab:"Papa",kg:1,vw:1,blind:1,three:1},
  {t:"Die Wette",g:"Wer trägt den schwereren Rucksack?",total:1,v:"x",kg:1,grp:"p",lab:"Wette"},
- {t:"Zusatz",g:"Nur für schnelle Paare",q:[4,9,2,13],raw:"3x + 4 + x + 5 = 2x + 13",v:"x",hint:RH,grp:"p",lab:"Zusatz",kg:1},
+ {t:"Zusatz",g:"Nur für schnelle Paare",q:[4,9,2,13],raw:"3y + 4 + y + 5 = 2y + 13",v:"y",hint:RH,grp:"p",lab:"Zusatz",kg:1},
  {t:"Eigene Gleichung",g:"aus dem Heft",q:[1,3,0,7],own:1,v:"x",grp:"p",lab:"Eigene Gleichung"},
  {t:"Aufgabe 1 a)",g:"Heft **",q:[1,6,0,15],v:"x",grp:"u",lab:"1a"},
  {t:"Aufgabe 1 b)",g:"Heft **",q:[3,0,0,21],v:"x",grp:"u",lab:"1b"},
@@ -137,12 +137,12 @@ var TASKS=[
  {t:"Noch mehr Rucksäcke a)",g:"Heft **",q:[4,3,0,19],v:"x",grp:"u",lab:"N1"},
  {t:"Noch mehr Rucksäcke b)",g:"Heft **",q:[5,2,0,27],v:"x",grp:"u",lab:"N2"},
  {t:"Noch mehr Rucksäcke c)",g:"Heft **",q:[5,6,4,14],raw:"2x + 3x + 6 = 4x + 14",v:"x",hint:RH,grp:"u",lab:"N3"},
- {t:"Aufgabe 1 a)",g:"Heft *",q:[3,8,1,14],v:"x",grp:"s",lab:"1a"},
- {t:"Aufgabe 1 b)",g:"Heft *",q:[5,2,2,17],v:"x",grp:"s",lab:"1b"},
- {t:"Aufgabe 1 c)",g:"Heft *",q:[5,5,2,20],raw:"3x + 4 + 2x + 1 = 2x + 20",v:"x",hint:RH,grp:"s",lab:"1c"},
- {t:"Noch mehr Rucksäcke a)",g:"Heft *",q:[6,2,3,14],v:"x",grp:"s",lab:"N1"},
- {t:"Noch mehr Rucksäcke b)",g:"Heft *",q:[5,5,1,25],raw:"2x + 5 + 3x = x + 25",v:"x",hint:RH,grp:"s",lab:"N2"},
- {t:"Noch mehr Rucksäcke c)",g:"Heft *",q:[7,3,3,23],raw:"5x + 3 + 2x = 3x + 23",v:"x",hint:RH,grp:"s",lab:"N3"}];
+ {t:"Aufgabe 1 a)",g:"Heft *",q:[3,8,1,14],v:"y",grp:"s",lab:"1a"},
+ {t:"Aufgabe 1 b)",g:"Heft *",q:[5,2,2,17],v:"y",grp:"s",lab:"1b"},
+ {t:"Aufgabe 1 c)",g:"Heft *",q:[5,5,2,20],raw:"3y + 4 + 2y + 1 = 2y + 20",v:"y",hint:RH,grp:"s",lab:"1c"},
+ {t:"Noch mehr Rucksäcke a)",g:"Heft *",q:[6,2,3,14],v:"y",grp:"s",lab:"N1"},
+ {t:"Noch mehr Rucksäcke b)",g:"Heft *",q:[5,5,1,25],raw:"2y + 5 + 3y = y + 25",v:"y",hint:RH,grp:"s",lab:"N2"},
+ {t:"Noch mehr Rucksäcke c)",g:"Heft *",q:[7,3,3,23],raw:"5y + 3 + 2y = 3y + 23",v:"y",hint:RH,grp:"s",lab:"N3"}];
 var OWN=0;TASKS.forEach(function(t,i){if(t.own)OWN=i});var eqOk=true,ent=null;
 var cur=0,hist=[],op="-",tg="k",guess=null,V="x",tot=null;
 function solve(q){return (q[3]-q[1])/(q[0]-q[2])}
@@ -241,13 +241,13 @@ function check(){
   var T=TASKS[cur];
   if(T.total){
     var f=function(k){return parseFloat($(k).value.replace(",","."))},x=f("gx"),y=f("gy"),a=f("ga"),b=f("gb"),w=$("gg").value;
-    if(isNaN(x)||isNaN(y)||isNaN(a)||isNaN(b)){cm("Trage x und beide Rucksackgewichte ein.","bad");return}
+    if(isNaN(x)||isNaN(y)||isNaN(a)||isNaN(b)){cm("Trage x, y und beide Rucksackgewichte ein.","bad");return}
     tot={x:x,y:y};draw();
-    if(!same(a,TXM)||!same(b,TXD)){cm("✗ Prüfe zuerst x. Setze es dann in beide Rucksäcke ein. "+tilt(x,y),"bad");return}
+    if(!same(a,TXM)||!same(b,TXD)){cm("✗ Prüfe zuerst x und y. Setze sie dann in die Rucksäcke ein. "+tilt(x,y),"bad");return}
     if(same(x,WM)&&same(y,WD)){
       if(w=="p")cm("✓ Stimmt! Meziu "+x+" kg, Papa "+y+" kg. Papa trägt den schwereren Rucksack.","ok");
       else cm("✓ Die Gewichte stimmen. Wohin kippt die Waage? Wähle, wer schwerer ist.","bad")}
-    else cm("✗ Das passt noch nicht. Berechne zuerst x. Setze es dann in beide Rucksäcke ein. "+tilt(x,y),"bad");
+    else cm("✗ Das passt noch nicht. Berechne zuerst x und y. Setze sie dann in die Rucksäcke ein. "+tilt(x,y),"bad");
     return}
   if(T.vw&&!eqOk){cm("Trage zuerst die Gleichung ein.","bad");return}
   var g=parseFloat($("g").value.replace(",","."));var q=hist[0].q;
