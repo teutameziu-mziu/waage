@@ -93,7 +93,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1.1re
  <div id="vmsg" style="font-weight:700;font-size:1.2rem;min-height:1.4em" aria-live="polite"></div></div>
 <div class="card"><h2 id="h2c">Prüfe dein Ergebnis</h2>
   <div class="row big" id="one"><span class="vl">x</span> = <input type="number" id="g" step="any" aria-label="Dein Ergebnis"><span class="kg"> kg</span><button class="go" id="ck">Prüfen</button><button id="clr">Neu eintragen</button></div>
-  <div class="row big" id="tot" style="display:none">Frau Meziu: x = <input type="number" id="ga" step="any" aria-label="x"> kg, Paket = <input type="number" id="gx" step="any" aria-label="Gewicht Paket Frau Meziu"> kg<br>Herr Decker: y = <input type="number" id="gb" step="any" aria-label="y"> kg, Paket = <input type="number" id="gy" step="any" aria-label="Gewicht Paket Herr Decker"> kg<br>Schwerer ist das Paket von <select id="gg" aria-label="Wer hat das schwerere Paket"><option value="">?</option><option value="m">Frau Meziu</option><option value="d">Herr Decker</option></select> <button class="go" id="ck2">Prüfen</button><button id="clr2">Neu eintragen</button></div>
+  <div class="row big" id="tot" style="display:none">Frau Meziu: x = <input type="number" id="ga" step="any" aria-label="x"> kg, Paket = <input type="number" id="gx" step="any" aria-label="Gewicht Paket Frau Meziu"> kg<br>Herr Decker: y = <input type="number" id="gb" step="any" aria-label="y"> kg, Paket = <input type="number" id="gy" step="any" aria-label="Gewicht Paket Herr Decker"> kg<br>Schwerer ist das Paket von <select id="gg" aria-label="Welches Paket ist schwerer"><option value="">?</option><option value="m">Paket von Frau Meziu</option><option value="d">Paket von Herrn Decker</option></select> <button class="go" id="ck2">Prüfen</button><button id="clr2">Neu eintragen</button></div>
   <div id="cmsg" aria-live="polite"></div>
   </div>
 <details class="card" id="help"><summary>Hilfe: Rechne Schritt für Schritt mit der Waage</summary>
@@ -120,7 +120,7 @@ var RH=["Die Gleichung steht im Heft. Starte bei Schritt 3.","Vereinfache und l�
 var TASKS=[
  {t:"Paket von Frau Meziu",g:"Leite die Gleichung aus dem Text her",q:[5,7,1,19],raw:"4x + 3 + x + 4 = x + 19",v:"x",hint:PW,grp:"p",lab:"Frau Meziu",kg:1,vw:1,blind:1,three:1},
  {t:"Paket von Herrn Decker",g:"Leite die Gleichung aus dem Text her",q:[5,9,2,21],raw:"4y + 2 + y + 7 = 2y + 21",v:"y",hint:PW,grp:"p",lab:"Herr Decker",kg:1,vw:1,blind:1,three:1},
- {t:"Wer hat das schwerere Paket?",g:"",total:1,v:"x",kg:1,grp:"p",lab:"Wer ist schwerer?",hint:["Trage x, y und beide Paketgewichte ein.","Wähle: Wer hat das schwerere Paket?","Drücke „Prüfen“."]},
+ {t:"Welches Paket ist schwerer?",g:"",total:1,v:"x",kg:1,grp:"p",lab:"Welches ist schwerer?",hint:["Trage x, y und beide Paketgewichte ein.","Wähle: Welches Paket ist schwerer?","Drücke „Prüfen“."]},
  {t:"Paket C",g:"Heft *",q:[4,3,2,9],raw:"3a + 2 + a + 1 = 2a + 9",v:"a",hint:RH,grp:"u",lab:"C"},
  {t:"Paket D",g:"Heft *",q:[5,5,1,21],raw:"2z + 5 + 3z = z + 21",v:"z",hint:RH,grp:"u",lab:"D"},
  {t:"Paket C",g:"Heft **",q:[6,8,3,29],raw:"4z + 5 + 2z + 3 = 3z + 29",v:"z",hint:RH,grp:"s",lab:"C"},
@@ -185,7 +185,7 @@ function place(lv,rv,known){
 function draw(){
   var T=TASKS[cur];
   if(T.total){
-    $("eq").textContent="Wer hat das schwerere Paket?";
+    $("eq").textContent="Welches Paket ist schwerer?";
     if(tot){weights($("pl"),[{txt:"Meziu "+tot.x+" kg"}]);weights($("pr"),[{txt:"Decker "+tot.y+" kg",ball:1}]);place(tot.x,tot.y,true)}
     else{weights($("pl"),[{txt:"Meziu"}]);weights($("pr"),[{txt:"Decker",ball:1}]);place(0,0,false)}
     $("steps").innerHTML="";return}
@@ -230,8 +230,8 @@ function check(){
     tot={x:x,y:y};draw();
     if(!same(a,TXM)||!same(b,TXD)){cm("✗ Prüfe zuerst x und y. Setze sie dann in die Pakete ein. "+tilt(x,y),"bad");return}
     if(same(x,WM)&&same(y,WD)){
-      if(w=="d")cm("✓ Stimmt! Meziu "+x+" kg, Decker "+y+" kg. Herr Decker hat das schwerere Paket.","ok");
-      else cm("✓ Die Gewichte stimmen. Wohin kippt die Waage? Wähle, wer schwerer ist.","bad")}
+      if(w=="d")cm("✓ Stimmt! Meziu "+x+" kg, Decker "+y+" kg. Das Paket von Herrn Decker ist schwerer.","ok");
+      else cm("✓ Die Gewichte stimmen. Wohin kippt die Waage? Wähle, welches Paket schwerer ist.","bad")}
     else cm("✗ Das passt noch nicht. Berechne zuerst x. Setze es dann in beide Pakete ein. "+tilt(x,y),"bad");
     return}
   if(T.vw&&!eqOk){cm("Trage zuerst die Gleichung ein.","bad");return}
@@ -256,7 +256,7 @@ function pick(i){cur=i;var T=TASKS[i];tot=null;guess=null;
   $("help").style.display=T.total||(T.vw&&!eqOk)?"none":"block";$("help").open=!!T.own;
   $("ti").textContent=(T.grp=="u"||T.grp=="s"||T.grp=="h")?"Heft "+(T.grp=="u"?"*":T.grp=="s"?"**":"***")+": "+T.t:T.t;$("tg").textContent="· "+T.g;
   $("hint").innerHTML=(T.hint||(T.vw?VH:(T.grp=="p"?PH:UH))).map(function(x){return"<li>"+x+"</li>"}).join("");
-  $("h2c").textContent=T.total?"Wer hat gewonnen?":"Prüfe dein Ergebnis";
+  $("h2c").textContent=T.total?"Welches Paket ist schwerer?":"Prüfe dein Ergebnis";
   document.querySelectorAll("#nav button").forEach(function(b){b.setAttribute("aria-selected",+b.dataset.i==i)});
   var pp=SEQ.indexOf(i);$("prv").disabled=pp<=0;$("nxt").disabled=pp<0||pp>=SEQ.length-1;
   cm("");msg("");$("g").value="";["ga","gb","gx","gy","gg"].forEach(function(k){$(k).value=""});draw()}
