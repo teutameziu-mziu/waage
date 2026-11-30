@@ -68,11 +68,12 @@ details summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1.1re
 #nav details{margin-top:8px}
 #fsb{position:fixed;right:10px;bottom:10px;z-index:50;padding:8px 14px;font-size:1rem;border-radius:10px;opacity:.9;box-shadow:0 2px 8px rgba(0,0,0,.2)}body.fs #nav{display:none}body.fs main{max-width:none}@media (min-width:900px){body.fs .stage{grid-template-columns:1.6fr 1fr}}body.fs #hd,body.fs .stage{zoom:1.15}
 
-.big1{display:flex;align-items:center;gap:20px}
-.big1 svg{width:110px;height:110px;max-height:none;flex:none}
-#ask{font-size:clamp(1.8rem,5vw,3.2rem);font-weight:700;color:var(--navy);line-height:1.15}
+.big1{display:flex;align-items:center;gap:14px;padding:6px 14px}
+.big1 svg{width:64px;height:64px;max-height:none;flex:none}
+#ask{font-size:clamp(1.2rem,3vw,1.9rem);font-weight:700;color:var(--navy);line-height:1.15}
 #eq{min-height:1.3em}
 svg{max-height:62vh}.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+body.pfs .big1{display:none}svg{max-height:58vh}
 </style></head><body><main>
 <div class="card big1"><svg viewBox="0 0 100 100" role="img" aria-label="Aufstehen"><circle cx="50" cy="18" r="11" fill="var(--navy)"/><path d="M50 32v34M50 40L32 56M50 40l18 16M50 66L38 92M50 66l12 26" stroke="var(--navy)" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M82 70V30M72 40l10-12 10 12" stroke="var(--op)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
  <div id="ask">Stehe auf, wenn du die Gleichung kennst.</div></div>
@@ -85,7 +86,7 @@ svg{max-height:62vh}.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center
  <g id="pl" class="pan"></g><g id="pr" class="pan"></g>
 </svg></div>
 <div class="card bar"><span class="grp" id="tabs"></span>
- <span class="grp"><button id="e1">Gleichung zeigen</button><button id="e2">Lösung zeigen</button><button id="prv">← Zurück</button><button class="go" id="nxt">Weiter →</button></span></div>
+ <span class="grp"><button id="e1">Gleichung zeigen</button><button id="e2">Lösung zeigen</button><button id="prv">← Zurück</button><button class="go" id="nxt">Weiter →</button><button id="fs" aria-label="Vollbild">⛶ Vollbild</button></span></div>
 </main>
 <script>
 (function(){
@@ -155,10 +156,19 @@ function draw(){
   $("prv").disabled=cur==0;$("nxt").disabled=cur==TASKS.length-1;
 }
 function pick(i){cur=i;showEq=false;showSol=false;draw()}
-TASKS.forEach(function(t,i){var b=document.createElement("button");b.className="tab";b.textContent=t.v;b.setAttribute("aria-label","Aufgabe "+(i+1));b.onclick=function(){pick(i)};$("tabs").appendChild(b)});
+TASKS.forEach(function(t,i){var b=document.createElement("button");b.className="tab";b.textContent=i+1;b.setAttribute("aria-label","Waage "+(i+1));b.onclick=function(){pick(i)};$("tabs").appendChild(b)});
 $("e1").onclick=function(){showEq=!showEq;if(!showEq)showSol=false;draw()};
 $("e2").onclick=function(){showSol=!showSol;if(showSol)showEq=true;draw()};
 $("nxt").onclick=function(){if(cur<TASKS.length-1)pick(cur+1)};$("prv").onclick=function(){if(cur>0)pick(cur-1)};
+var fb=$("fs");
+function fsOn(){return document.fullscreenElement||document.webkitFullscreenElement}
+function fsTog(){var d=document.documentElement;
+  if(fsOn()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}
+  else if(d.requestFullscreen||d.webkitRequestFullscreen){(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}
+  else{document.body.classList.toggle("pfs");fb.textContent=document.body.classList.contains("pfs")?"✕ Zurück":"⛶ Vollbild"}}
+function fsUpd(){fb.textContent=fsOn()?"✕ Vollbild beenden":"⛶ Vollbild"}
+fb.onclick=fsTog;document.addEventListener("fullscreenchange",fsUpd);document.addEventListener("webkitfullscreenchange",fsUpd);
+document.addEventListener("keydown",function(e){if(e.key=="ArrowRight")$("nxt").click();else if(e.key=="ArrowLeft")$("prv").click()});
 pick(0);
 })();
 </script></body></html>
