@@ -153,8 +153,8 @@ body.pfs #task{display:none}
   <div class="card scale">
     <div id="eq"></div>
     <div id="eqin" class="gone"><div class="eqrow"><span class="lab">Deine Gleichung:</span>
-      <input type="number" class="ei" id="e1" min="0" max="20" aria-label="Würfel links"><span class="v">· x +</span><input type="number" class="ei" id="e2" min="0" max="60" aria-label="Kugeln links"><span class="v">=</span><input type="number" class="ei" id="e3" min="0" max="20" aria-label="Würfel rechts"><span class="v">· x +</span><input type="number" class="ei" id="e4" min="0" max="60" aria-label="Kugeln rechts">
-      <button class="p" id="eqchk">Gleichung prüfen</button></div><div id="eqmsg"></div></div>
+      <input type="number" class="ei" id="e1" min="0" max="20" aria-label="Würfel links"><span class="v">· <span class="vl">x</span> +</span><input type="number" class="ei" id="e2" min="0" max="60" aria-label="Kugeln links"><span class="v">=</span><input type="number" class="ei" id="e3" min="0" max="20" aria-label="Würfel rechts"><span class="v">· <span class="vl">x</span> +</span><input type="number" class="ei" id="e4" min="0" max="60" aria-label="Kugeln rechts">
+      <button class="p" id="eqchk">Gleichung prüfen</button><button id="neu">↺ Neu eingeben</button></div><div id="eqmsg"></div></div>
     <svg viewBox="0 -25 1000 480" role="img" aria-label="Waage mit Würfeln und Kugeln">
       <g id="beam"><rect x="30" y="195" width="940" height="12" rx="6" fill="var(--beam)"/><g id="items"></g></g>
       <polygon points="500,215 435,425 565,425" fill="var(--stand)" stroke="var(--beam)" stroke-width="5" stroke-linejoin="round"/>
@@ -192,7 +192,7 @@ body.pfs #task{display:none}
     <button class="p" id="go5">Ausführen</button>
   </div>
   <div class="row" style="margin-top:6px">
-    <span id="wrow1" class="row"><span class="lab">Ein Würfel (x) wiegt</span><input type="text" id="ans" inputmode="decimal" autocomplete="off" aria-label="Kugeln pro Würfel"><span class="lab">Kugeln</span><button class="p" id="chk">Prüfen</button><button id="show">Lösung zeigen</button></span>
+    <span id="wrow1" class="row"><span class="lab">Ein Würfel (<span class="vl">x</span>) wiegt</span><input type="text" id="ans" inputmode="decimal" autocomplete="off" aria-label="Kugeln pro Würfel"><span class="lab">Kugeln</span><button class="p" id="chk">Prüfen</button><button id="show">Lösung zeigen</button></span>
     <span id="wrow4" class="row gone"><span class="lab">Ein Würfel (x) wiegt</span><input type="number" id="wset" min="1" max="10" value="3" aria-label="Würfelgewicht"><span class="lab">Kugeln</span><button class="p" id="hide">Verstecken</button></span>
     <span id="wrow5" class="row gone"><span class="lab">Würfelgewicht ist versteckt.</span><button id="unhide">Aufdecken</button></span>
     <span id="msg"></span>
@@ -238,7 +238,8 @@ function init(m){
   draw(true);
 }
 function bal(){return (S.L.x-S.R.x)*w+(S.L.k-S.R.k)}
-function term(a,b){var p=[];if(a>0)p.push(a+' · x');if(b>0)p.push(b);return p.length?p.join(' + '):'0'}
+var LET=['x','y','z','a'];function vl(){return pool===PV?LET[exi%LET.length]:'x'}
+function term(a,b){var p=[];if(a>0)p.push(a+' · '+vl());if(b>0)p.push(b);return p.length?p.join(' + '):'0'}
 function eqOf(s,eq){return term(s.L.x,s.L.k)+(eq?' = ':' <span class="ne">≠</span> ')+term(s.R.x,s.R.k)}
 function balOf(s){return (s.L.x-s.R.x)*w+(s.L.k-s.R.k)===0}
 function side(a,b,x0,lab){
@@ -255,7 +256,7 @@ function side(a,b,x0,lab){
 }
 function used(){var c=CFG[mode].total;if(!c)return null;return {x:c[0]-S.L.x-S.R.x,k:c[1]-S.L.k-S.R.k}}
 function draw(instant){
-  var lab=rev?String(w).replace('.',','):'x';
+  var lab=rev?String(w).replace('.',','):vl();
   $('items').innerHTML=side(S.L.x,S.L.k,40,lab)+side(S.R.x,S.R.k,530,lab);
   var d=(typeof tilt==='number'&&mode===1)?tilt:bal(),ang=0;if(d!==0)ang=-Math.sign(d)*Math.min(10,Math.abs(d)*1.2+2);
   var b=$('beam');if(instant){b.style.transition='none'}
@@ -322,8 +323,8 @@ function tafel(){
 function introPanel(){
   $('ops').classList.add('gone');$('wrow1').classList.remove('gone');$('wrow4').classList.add('gone');$('wrow5').classList.add('gone');$('cnt').classList.remove('gone');
   $('undo').textContent='← Vorherige';$('newb').textContent='Nächste Waage →';$('cnt').textContent=showCnt?'Zählhilfe ausblenden':'Zählhilfe zeigen';
-  $('rw').firstElementChild.textContent=pool===PV?'Vorwissen: Gleichung und x':'So liest du die Waage';$('tohe').classList.add('gone');
-  var h='<div class="st"><span>Würfel = x (unbekannt)</span></div><div class="st"><span>Kugel = 1</span></div><div class="st"><span>Links und rechts gleich schwer: =</span></div>';
+  $('rw').firstElementChild.textContent=pool===PV?'Vorwissen: Gleichung und '+vl():'So liest du die Waage';$('tohe').classList.add('gone');
+  var h='<div class="st"><span>Würfel = '+vl()+' (unbekannt)</span></div><div class="st"><span>Kugel = 1</span></div><div class="st"><span>Links und rechts gleich schwer: =</span></div>';
   if(showCnt)h+='<div class="st last"><span>Links: '+S.L.x+' Würfel, '+S.L.k+' Kugeln</span></div><div class="st last"><span>Rechts: '+S.R.x+' Würfel, '+S.R.k+' Kugeln</span></div>';
   h+='<div class="st"><span>Waage '+(exi+1)+' von '+pool.length+'</span></div>';
   $('steps').innerHTML=h;
@@ -448,8 +449,9 @@ $('wset').oninput=function(){var v=parseInt($('wset').value,10);if(isNaN(v)||v<1
 $('hide').onclick=function(){hidW=true;rev=false;H=[{s:snap(),op:'',warn:false}];say('Rätsel ist bereit. Tausche mit deinem Partner.');draw()};
 $('unhide').onclick=function(){hidW=false;rev=false;$('wset').value=w;draw()};
 var _init=init;
-init=function(m){tilt=null;_init(m);Array.prototype.forEach.call(document.querySelectorAll('#nums button'),function(b,i){b.setAttribute('aria-selected',String(i===exi))})};
+init=function(m){tilt=null;_init(m);Array.prototype.forEach.call(document.querySelectorAll('.vl'),function(e){e.textContent=vl()});Array.prototype.forEach.call(document.querySelectorAll('#nums button'),function(b,i){b.setAttribute('aria-selected',String(i===exi))})};
 PV.forEach(function(p,i){var b=document.createElement('button');b.textContent=i+1;b.setAttribute('aria-label','Waage '+(i+1));b.onclick=function(){exi=i;init(1)};$('nums').appendChild(b)});
+$('neu').onclick=function(){tilt=null;['e1','e2','e3','e4','ans'].forEach(function(id){$(id).value=''});$('eqmsg').textContent='';$('eqmsg').className='';$('msg').textContent='';$('msg').className='';rev=false;draw(true);$('e1').focus()};
 var fb=$('fs');
 function fsOn(){return document.fullscreenElement||document.webkitFullscreenElement}
 fb.onclick=function(){var d=document.documentElement;
