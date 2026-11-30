@@ -69,7 +69,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1.1re
 </style></head><body><main>
 <div class="card" id="nav">
  <div class="grp"><span class="gl">Vorwissen</span><span class="grp" id="tv"></span><span class="gl" style="min-width:0;margin-left:14px">Weihnachtspakete</span><span class="grp" id="tp"></span></div>
- <div class="grp heftrow"><span class="gl" style="min-width:0">✔ Heft prüfen: Aufgabe 1 und Noch mehr Pakete</span><span class="gl" style="min-width:0;margin-left:10px">Heft **</span><span class="grp" id="tu"></span><span class="gl" style="min-width:0;margin-left:10px">Heft *</span><span class="grp" id="ts"></span></div>
+ <div class="grp heftrow"><span class="gl" style="min-width:0">✔ Heft prüfen: Beispiel und Übe weiter</span><span class="gl" style="min-width:0;margin-left:10px">Heft **</span><span class="grp" id="tu"></span><span class="gl" style="min-width:0;margin-left:10px">Heft *</span><span class="grp" id="ts"></span></div>
 </div>
 <div class="card" id="hd"><div><span class="ti" id="ti"></span> <span class="tg" id="tg"></span></div><span class="navb"><button id="prv" aria-label="Vorherige Aufgabe">← Zurück</button> <button class="go" id="nxt">Weiter →</button></span>
  <ol class="steps3 hint" id="hint" style="margin-top:6px;padding:8px 12px 8px 2em"></ol></div>
@@ -116,11 +116,11 @@ details summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:1.1re
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-var PH=["Rechne zuerst im Heft.","Trage dein Ergebnis ein.","Drücke „Prüfen“. Die Waage zeigt, ob es stimmt."];
+var PH=["Rechne im Heft (Schritt 1 bis 5).","Schritt 6: Trage dein Ergebnis ein.","Drücke „Prüfen“. Die Waage zeigt, ob es stimmt."];
 var VH=["Bestimme die Gleichung.","Stehe auf, wenn du sie kennst.","Berechnet dann im Team x."];
-var UH=["Rechne zuerst im Heft.","Trage dein Ergebnis ein.","Drücke „Prüfen“."];
-var PW=["Lies den Text im Heft.","Schreibe die Gleichung auf.","Trage sie ein. Die Waage zeigt, ob sie stimmt."];
-var RH=["Schreibe die Gleichung ab.","Vereinfache und rechne im Heft.","Trage dein Ergebnis ein und drücke „Prüfen“."];
+var UH=["Rechne im Heft (Schritt 3 bis 5).","Schritt 6: Trage dein Ergebnis ein.","Drücke „Prüfen“. Die Waage zeigt, ob es stimmt."];
+var PW=["Lies den Text im Heft (Schritt 1 und 2).","Schreibe die Gleichung auf und trage sie ein.","Rechne im Heft. Schritt 6: Prüfe dein Ergebnis hier."];
+var RH=["Die Gleichung steht im Heft. Starte bei Schritt 3.","Vereinfache und löse im Heft. Mache die Probe.","Schritt 6: Trage dein Ergebnis ein und drücke „Prüfen“."];
 var TASKS=[
  {t:"Aufgabe 1",g:"Vorwissen",q:[1,4,0,9],v:"x",grp:"v",vw:1,lab:"1"},
  {t:"Aufgabe 2",g:"Vorwissen",q:[3,2,0,11],v:"x",grp:"v",vw:1,lab:"2"},
@@ -129,21 +129,15 @@ var TASKS=[
  {t:"Paket von Frau Meziu",g:"Leite die Gleichung aus dem Text her",q:[5,7,1,19],raw:"4x + 3 + x + 4 = x + 19",v:"x",hint:PW,grp:"p",lab:"Frau Meziu",kg:1,vw:1,blind:1,three:1},
  {t:"Paket von Herrn Decker",g:"Leite die Gleichung aus dem Text her",q:[5,9,2,21],raw:"4y + 2 + y + 7 = 2y + 21",v:"y",hint:PW,grp:"p",lab:"Herr Decker",kg:1,vw:1,blind:1,three:1},
  {t:"Die Wette",g:"Wer hat das schwerere Paket?",total:1,v:"x",kg:1,grp:"p",lab:"Wette"},
- {t:"Zusatz Frau Meziu",g:"Nur für schnelle Paare",q:[4,9,2,15],raw:"3x + 2 + x + 7 = 2x + 15",v:"x",hint:RH,grp:"p",lab:"Zusatz x",kg:1},
- {t:"Zusatz Herr Decker",g:"Nur für schnelle Paare",q:[4,9,2,15],raw:"3y + 2 + y + 7 = 2y + 15",v:"y",hint:RH,grp:"p",lab:"Zusatz y",kg:1},
  {t:"Eigene Gleichung",g:"aus dem Heft",q:[1,3,0,7],own:1,v:"x",grp:"p",lab:"Eigene Gleichung"},
- {t:"Aufgabe 1 a)",g:"Heft **",q:[1,7,0,11],v:"x",grp:"u",lab:"1a"},
- {t:"Aufgabe 1 b)",g:"Heft **",q:[5,0,0,20],v:"x",grp:"u",lab:"1b"},
- {t:"Aufgabe 1 c)",g:"Heft **",q:[5,4,0,19],raw:"3x + 2x + 4 = 19",v:"x",hint:RH,grp:"u",lab:"1c"},
- {t:"Noch mehr Pakete a)",g:"Heft **",q:[3,2,0,14],v:"x",grp:"u",lab:"N1"},
- {t:"Noch mehr Pakete b)",g:"Heft **",q:[4,5,0,21],v:"x",grp:"u",lab:"N2"},
- {t:"Noch mehr Pakete c)",g:"Heft **",q:[5,4,3,10],raw:"2x + 3x + 4 = 3x + 10",v:"x",hint:RH,grp:"u",lab:"N3"},
- {t:"Aufgabe 1 a)",g:"Heft *",q:[3,7,1,13],v:"y",grp:"s",lab:"1a"},
- {t:"Aufgabe 1 b)",g:"Heft *",q:[4,5,2,13],v:"y",grp:"s",lab:"1b"},
- {t:"Aufgabe 1 c)",g:"Heft *",q:[5,4,2,16],raw:"2y + 3 + 3y + 1 = 2y + 16",v:"y",hint:RH,grp:"s",lab:"1c"},
- {t:"Noch mehr Pakete a)",g:"Heft *",q:[5,3,2,15],v:"y",grp:"s",lab:"N1"},
- {t:"Noch mehr Pakete b)",g:"Heft *",q:[6,4,2,20],raw:"3y + 4 + 3y = 2y + 20",v:"y",hint:RH,grp:"s",lab:"N2"},
- {t:"Noch mehr Pakete c)",g:"Heft *",q:[7,1,4,13],raw:"4y + 1 + 3y = 4y + 13",v:"y",hint:RH,grp:"s",lab:"N3"}];
+ {t:"Beispiel",g:"Heft **",q:[3,6,1,12],raw:"2x + 1 + x + 5 = x + 12",v:"x",hint:RH,grp:"u",lab:"Bsp."},
+ {t:"Übe weiter: Paket C",g:"Heft **",q:[4,3,2,9],raw:"3x + 2 + x + 1 = 2x + 9",v:"x",hint:RH,grp:"u",lab:"C"},
+ {t:"Übe weiter: Paket D",g:"Heft **",q:[5,5,1,21],raw:"2x + 5 + 3x = x + 21",v:"x",hint:RH,grp:"u",lab:"D"},
+ {t:"Übe weiter: Paket E",g:"Heft **",q:[6,3,3,15],raw:"5x + 1 + x + 2 = 3x + 15",v:"x",hint:RH,grp:"u",lab:"E"},
+ {t:"Beispiel",g:"Heft *",q:[3,6,1,12],raw:"2y + 1 + y + 5 = y + 12",v:"y",hint:RH,grp:"s",lab:"Bsp."},
+ {t:"Übe weiter: Paket C",g:"Heft *",q:[6,8,3,29],raw:"4y + 5 + 2y + 3 = 3y + 29",v:"y",hint:RH,grp:"s",lab:"C"},
+ {t:"Übe weiter: Paket D",g:"Heft *",q:[6,10,2,30],raw:"3y + 4 + 3y + 6 = 2y + 30",v:"y",hint:RH,grp:"s",lab:"D"},
+ {t:"Übe weiter: Paket E",g:"Heft *",q:[7,9,4,27],raw:"5y + 2 + 2y + 7 = 4y + 27",v:"y",hint:RH,grp:"s",lab:"E"}];
 var OWN=0;TASKS.forEach(function(t,i){if(t.own)OWN=i});var eqOk=true,ent=null;
 var cur=0,hist=[],op="-",tg="k",guess=null,V="x",tot=null;
 function solve(q){return (q[3]-q[1])/(q[0]-q[2])}
