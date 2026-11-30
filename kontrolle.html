@@ -115,7 +115,7 @@ var $=function(i){return document.getElementById(i)};
 var PH=["Rechne im Heft (Schritt 1 bis 5).","Trage dein Ergebnis ein.","Drücke „Prüfen“. Die Waage zeigt, ob es stimmt."];
 var VH=["Bestimme die Gleichung.","Stehe auf, wenn du sie kennst.","Berechnet dann im Team x."];
 var UH=["Rechne im Heft (Schritt 3 bis 5).","Trage dein Ergebnis ein.","Drücke „Prüfen“. Die Waage zeigt, ob es stimmt."];
-var PW=["Lies den Text im Heft (Schritt 1 und 2).","Schreibe die Gleichung auf und trage sie ein.","Rechne im Heft. Prüfe dein Ergebnis hier."];
+var PW=["Trage die Gleichung und x bzw. y ein und prüfe, ob dein Ergebnis richtig ist."];
 var RH=["Die Gleichung steht im Heft. Starte bei Schritt 3.","Vereinfache und löse im Heft. Mache die Probe.","Trage dein Ergebnis ein und drücke „Prüfen“."];
 var TASKS=[
  {t:"Paket von Frau Meziu",g:"Leite die Gleichung aus dem Text her",q:[5,7,1,19],raw:"4x + 3 + x + 4 = x + 19",v:"x",hint:PW,grp:"p",lab:"Frau Meziu",kg:1,vw:1,blind:1,three:1},
@@ -254,9 +254,11 @@ function pick(i){cur=i;var T=TASKS[i];tot=null;guess=null;
     $("one").style.display=T.total?"none":"flex";$("tot").style.display=T.total?"block":"none";
   document.querySelectorAll(".kg").forEach(function(e){e.style.display=T.kg?"inline":"none"});
   $("help").style.display=T.total||(T.vw&&!eqOk)?"none":"block";$("help").open=!!T.own;
-  $("ti").textContent=(T.grp=="u"||T.grp=="s"||T.grp=="h")?"Heft "+(T.grp=="u"?"*":T.grp=="s"?"**":"***")+": "+T.t:T.t;$("tg").textContent="· "+T.g;
+  $("ti").textContent=(T.grp=="u"||T.grp=="s"||T.grp=="h")?"Heft "+(T.grp=="u"?"*":T.grp=="s"?"**":"***")+": "+T.t:T.t;$("tg").textContent=(T.vw||!T.g)?"":"· "+T.g;
   $("hint").innerHTML=(T.hint||(T.vw?VH:(T.grp=="p"?PH:UH))).map(function(x){return"<li>"+x+"</li>"}).join("");
+  var one1=$("hint").children.length==1;$("hint").style.listStyle=one1?"none":"";$("hint").style.paddingLeft=one1?"12px":"2em";$("hint").style.fontWeight=one1?"700":"";
   $("h2c").textContent=T.total?"Welches Paket ist schwerer?":"Prüfe dein Ergebnis";
+  $("h2c").style.display=T.vw?"none":"";$("veq").querySelector("h2").style.display=T.vw?"none":"";
   document.querySelectorAll("#nav button").forEach(function(b){b.setAttribute("aria-selected",+b.dataset.i==i)});
   var pp=SEQ.indexOf(i);$("prv").disabled=pp<=0;$("nxt").disabled=pp<0||pp>=SEQ.length-1;
   cm("");msg("");$("g").value="";["ga","gb","gx","gy","gg"].forEach(function(k){$(k).value=""});draw()}
