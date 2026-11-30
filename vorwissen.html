@@ -213,7 +213,7 @@ var CFG={
  5:{L:[4,2],R:[1,8],w:2,total:null,text:'<b>Hefteintrag:</b> 4 Würfel und 2 Kugeln wiegen genau so viel wie 1 Würfel und 8 Kugeln. Wie viele Kugeln sind so schwer wie ein Würfel? Löst die Waage Schritt für Schritt, bis x links auf der Waage alleine steht. Sagt zu jedem Schritt: Was machen wir? Wie lautet die Rechnung?'},
  4:{L:[0,0],R:[0,0],w:3,total:null,text:'<b>Aufgabe 4</b> Erfinde ein eigenes Rätsel: Wähle, wie viele Kugeln ein Würfel wiegt, und baue eine Waage im Gleichgewicht. Verstecke das Würfelgewicht und tausche mit deinem Partner. Löse das Rätsel deines Partners. Überlege: Was sollte man sich als Erstes überlegen, wenn man ein Rätsel aufstellt?<br><span class="hf">✎ Übungsheft: Schreibe dein Rätsel als Gleichung, den Rechenweg deines Partners und deine Überlegung in dein Übungsheft.</span>'}
 };
-var op5='',ob5='',rechHid=false,probeOn=false,merkeOn=false;
+var tilt=null,op5='',ob5='',rechHid=false,probeOn=false,merkeOn=false;
 var mode=1,S,w,H,hidW,rev,eqHid=false;
 function snap(){return {L:{x:S.L.x,k:S.L.k},R:{x:S.R.x,k:S.R.k}}}
 function init(m){
@@ -257,11 +257,11 @@ function used(){var c=CFG[mode].total;if(!c)return null;return {x:c[0]-S.L.x-S.R
 function draw(instant){
   var lab=rev?String(w).replace('.',','):'x';
   $('items').innerHTML=side(S.L.x,S.L.k,40,lab)+side(S.R.x,S.R.k,530,lab);
-  var d=bal(),ang=0;if(d!==0)ang=-Math.sign(d)*Math.min(10,Math.abs(d)*1.2+2);
+  var d=(typeof tilt==='number'&&mode===1)?tilt:bal(),ang=0;if(d!==0)ang=-Math.sign(d)*Math.min(10,Math.abs(d)*1.2+2);
   var b=$('beam');if(instant){b.style.transition='none'}
   b.style.transform='rotate('+ang+'deg)';
   if(instant){void b.getBoundingClientRect();b.style.transition=''}
-  var e=$('eq');e.innerHTML=eqHid?'? = ?':eqOf(S,d===0);e.className=eqHid?'hid':'';
+  var e=$('eq');e.innerHTML=eqHid?'? = ?':eqOf(S,bal()===0);e.className=eqHid?'hid':'';
   var st=$('stat'),sv=used(),txt=d===0?'Die Waage ist im Gleichgewicht.':'Die Waage kippt nach '+(d>0?'links':'rechts')+'.';
   st.className=d===0?'ok':'bad';
   var stock=$('stock');
@@ -420,8 +420,8 @@ function eqChk(){
   var v=['e1','e2','e3','e4'].map(function(id){var t=$(id).value.trim();return t===''?NaN:parseInt(t,10)});
   if(v.some(isNaN)){$('eqmsg').className='bad';$('eqmsg').textContent='Fülle alle vier Felder aus (auch eine 0 oder 1).';return}
   var okL=(v[0]===S.L.x&&v[1]===S.L.k),okR=(v[2]===S.R.x&&v[3]===S.R.k);
-  if(okL&&okR){$('eqmsg').className='ok';$('eqmsg').textContent='✓ Richtig! '+term(S.L.x,S.L.k)+' = '+term(S.R.x,S.R.k);eqHid=false;$('tg').textContent='Gleichung ausblenden';draw(true)}
-  else{$('eqmsg').className='bad';$('eqmsg').textContent=(!okL&&!okR)?'Noch nicht richtig. Zähle links und rechts noch einmal.':(!okL?'Die linke Seite stimmt noch nicht. Zähle noch einmal.':'Die rechte Seite stimmt noch nicht. Zähle noch einmal.')}
+  if(okL&&okR){tilt=null;$('eqmsg').className='ok';$('eqmsg').textContent='✓ Richtig! '+term(S.L.x,S.L.k)+' = '+term(S.R.x,S.R.k);eqHid=false;$('tg').textContent='Gleichung ausblenden';draw(true)}
+  else{var td=(v[0]-v[2])*w+(v[1]-v[3]);tilt=td===0?1:td;draw();$('eqmsg').className='bad';$('eqmsg').textContent=(!okL&&!okR)?'Noch nicht richtig. Zähle links und rechts noch einmal.':(!okL?'Die linke Seite stimmt noch nicht. Zähle noch einmal.':'Die rechte Seite stimmt noch nicht. Zähle noch einmal.')}
 }
 $('eqchk').onclick=eqChk;
 Array.prototype.forEach.call(document.querySelectorAll('.ei'),function(el){el.addEventListener('keydown',function(e){if(e.key==='Enter')eqChk()})});
@@ -440,15 +440,15 @@ $('tohe').onclick=function(){init(5)};
 $('tg').onclick=function(){eqHid=!eqHid;$('tg').textContent=eqHid?'Gleichung einblenden':'Gleichung ausblenden';draw(true)};
 function chk(){var v=parseFloat($('ans').value.replace(',','.'));
   if(isNaN(v)){say('Bitte eine Zahl eintragen.',true);return}
-  if(v===w){rev=true;$('msg').className='ok';$('msg').textContent='✓ Richtig: Ein Würfel wiegt '+w+' Kugeln.';draw(true)}
-  else say(mode===1?'Noch nicht. Rechne mit deiner Gleichung noch einmal.':'Noch nicht. Teste mit der Waage, wie viele Kugeln ein Würfel wiegt.',true)}
+  if(v===w){tilt=null;rev=true;$('msg').className='ok';$('msg').textContent='✓ Richtig: Ein Würfel wiegt '+w+' Kugeln.';draw(true)}
+  else{tilt=(S.L.x-S.R.x)*v+(S.L.k-S.R.k);if(tilt===0)tilt=1;draw();say(mode===1?'Noch nicht. Rechne mit deiner Gleichung noch einmal.':'Noch nicht. Teste mit der Waage, wie viele Kugeln ein Würfel wiegt.',true)}}
 $('chk').onclick=chk;$('ans').onkeydown=function(e){if(e.key==='Enter')chk()};
-$('show').onclick=function(){rev=true;$('ans').value=w;$('msg').className='ok';$('msg').textContent='Ein Würfel wiegt '+w+' Kugeln.';draw(true)};
+$('show').onclick=function(){tilt=null;rev=true;$('ans').value=w;$('msg').className='ok';$('msg').textContent='Ein Würfel wiegt '+w+' Kugeln.';draw(true)};
 $('wset').oninput=function(){var v=parseInt($('wset').value,10);if(isNaN(v)||v<1)v=1;if(v>10)v=10;w=v;draw()};
 $('hide').onclick=function(){hidW=true;rev=false;H=[{s:snap(),op:'',warn:false}];say('Rätsel ist bereit. Tausche mit deinem Partner.');draw()};
 $('unhide').onclick=function(){hidW=false;rev=false;$('wset').value=w;draw()};
 var _init=init;
-init=function(m){_init(m);Array.prototype.forEach.call(document.querySelectorAll('#nums button'),function(b,i){b.setAttribute('aria-selected',String(i===exi))})};
+init=function(m){tilt=null;_init(m);Array.prototype.forEach.call(document.querySelectorAll('#nums button'),function(b,i){b.setAttribute('aria-selected',String(i===exi))})};
 PV.forEach(function(p,i){var b=document.createElement('button');b.textContent=i+1;b.setAttribute('aria-label','Waage '+(i+1));b.onclick=function(){exi=i;init(1)};$('nums').appendChild(b)});
 var fb=$('fs');
 function fsOn(){return document.fullscreenElement||document.webkitFullscreenElement}
